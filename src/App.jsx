@@ -1,5 +1,10 @@
 import { Footer, Navbar } from '@/components/layout'
-import { HeroSection, ProfileSection, ProjectsSection } from '@/sections'
+import {
+  HeroSection,
+  ProfileSection,
+  ProjectsSection,
+  SkillsSection,
+} from '@/sections'
 
 /**
  * Root application assembling layout chrome and portfolio sections.
@@ -12,7 +17,7 @@ export function App() {
         <HeroSection />
         <ProfileSection />
         <ProjectsSection />
-        <div id="skills" />
+        <SkillsSection />
         <div id="contact" />
       </main>
       <Footer />
