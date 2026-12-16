@@ -1,0 +1,7 @@
+export {
+  BRAND_NAME,
+  NAV_LINKS,
+  NAV_CTA,
+  FOOTER_DATA,
+} from '@/data/navigation'
+export { HERO_DATA } from '@/data/hero'
