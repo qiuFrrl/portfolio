@@ -6,3 +6,4 @@ export {
 } from '@/data/navigation'
 export { HERO_DATA } from '@/data/hero'
 export { PROFILE_DATA } from '@/data/profile'
+export { PROJECTS, PROJECTS_SECTION_DATA } from '@/data/projects'

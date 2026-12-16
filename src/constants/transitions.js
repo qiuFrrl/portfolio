@@ -18,3 +18,9 @@ export const VIEWPORT_ONCE = {
   once: true,
   amount: 0.2,
 }
+
+export const MARQUEE_CONFIG = {
+  speedPxPerSec: 36,
+  dragThresholdPx: 6,
+  stepPx: 380,
+}

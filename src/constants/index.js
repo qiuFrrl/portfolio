@@ -1,4 +1,10 @@
-export { DURATION, EASING, SPRING, VIEWPORT_ONCE } from '@/constants/transitions'
+export {
+  DURATION,
+  EASING,
+  SPRING,
+  VIEWPORT_ONCE,
+  MARQUEE_CONFIG,
+} from '@/constants/transitions'
 export {
   fadeUp,
   fadeIn,
