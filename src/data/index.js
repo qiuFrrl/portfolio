@@ -5,3 +5,4 @@ export {
   FOOTER_DATA,
 } from '@/data/navigation'
 export { HERO_DATA } from '@/data/hero'
+export { PROFILE_DATA } from '@/data/profile'
