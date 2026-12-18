@@ -24,7 +24,7 @@ export const SKILL_GROUPS = [
       { name: 'React', icon: 'code' },
       { name: 'Tailwind CSS', icon: 'layers' },
       { name: 'Node.js', icon: 'terminal' },
-      { name: 'MySQL', icon: 'database' },
+      { name: 'Firebase', icon: 'database' },
       { name: 'Supabase', icon: 'database' },
     ],
   },
