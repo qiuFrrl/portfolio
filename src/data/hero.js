@@ -1,7 +1,8 @@
+
 export const HERO_DATA = {
-  headline: 'Engineering Digital & Autonomous Systems.',
-  subheadline:
-    'Building high-precision web applications and intelligent robotics with clean architecture and purposeful motion.',
+ headline: 'Embedded & Robotics',
+ subheadline:
+  'Exploring embedded systems, robotics, and intelligent automation through hands on engineering and practical projects.',
   primaryCta: {
     label: 'Explore Projects',
     href: '#projects',
