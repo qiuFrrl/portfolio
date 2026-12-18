@@ -4,7 +4,7 @@ const VARIANT_CLASSES = {
   primary:
     'bg-navy text-primary hover:bg-navy-bright border border-white/10',
   silver:
-    'bg-silver text-base hover:bg-white border border-transparent',
+    'bg-silver text-obsidian hover:bg-white border border-transparent',
   ghost:
     'bg-transparent text-primary border border-white/15 hover:border-silver/40 hover:bg-white/5',
 }

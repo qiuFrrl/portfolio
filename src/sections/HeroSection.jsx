@@ -13,7 +13,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-base pt-16"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-obsidian pt-16"
     >
       {HERO_DATA.imageUrl ? (
         <img

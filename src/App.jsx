@@ -12,7 +12,7 @@ import {
  */
 export function App() {
   return (
-    <div className="min-h-screen bg-base text-primary">
+    <div className="min-h-screen bg-obsidian text-primary">
       <Navbar />
       <main>
         <HeroSection />

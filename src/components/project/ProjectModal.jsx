@@ -52,7 +52,7 @@ export function ProjectModal({ project, onClose }) {
               <X size={18} />
             </button>
 
-            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-[10px] border border-white/10 bg-base">
+            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-[10px] border border-white/10 bg-obsidian">
               {project.image ? (
                 <img
                   src={project.image}

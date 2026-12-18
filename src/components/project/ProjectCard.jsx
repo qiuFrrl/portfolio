@@ -17,7 +17,7 @@ export function ProjectCard({ project, onSelect }) {
         onClick={() => onSelect(project)}
         className="flex h-full w-full cursor-pointer flex-col text-left"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-base">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-obsidian">
           {project.image ? (
             <img
               src={project.image}

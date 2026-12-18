@@ -9,7 +9,7 @@ export function ProfileSection() {
   return (
     <section
       id="profile"
-      className="border-t border-white/10 bg-base py-20 md:py-28"
+      className="border-t border-white/10 bg-obsidian py-20 md:py-28"
     >
       <Container>
         <Reveal>

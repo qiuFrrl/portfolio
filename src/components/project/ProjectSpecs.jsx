@@ -8,7 +8,7 @@ export function ProjectSpecs({ specs, techStack, demoUrl, githubUrl }) {
   return (
     <div className="mt-6 space-y-6">
       {specs?.length > 0 && (
-        <dl className="grid grid-cols-1 gap-3 rounded-[10px] border border-white/10 bg-base/60 p-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 rounded-[10px] border border-white/10 bg-obsidian/60 p-4 sm:grid-cols-3">
           {specs.map((spec) => (
             <div key={spec.label}>
               <dt className="text-xs text-secondary">{spec.label}</dt>

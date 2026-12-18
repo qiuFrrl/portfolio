@@ -1,3 +1,9 @@
+import drone from '@/assets/images/Drone.jpg'
+import domore from '@/assets/images/Domore.jpg'
+import quadruped from '@/assets/images/quadRuped.jpeg'
+import nemubarang from '@/assets/images/Nemubarang.png'
+import domoreweb from '@/assets/images/WebDomore.png'
+
 export const PROJECTS_SECTION_DATA = {
   title: 'Projects',
   subtitle:
@@ -10,57 +16,95 @@ export const PROJECTS_SECTION_DATA = {
  */
 export const PROJECTS = [
   {
-    id: 'autonomous-rover-nav',
-    name: 'Autonomous Rover Navigation',
+    id: 'gesture-control-drone',
+    name: 'Gesture Control Drone',
     summary:
-      'ROS2-based differential drive rover with LiDAR SLAM and real-time obstacle avoidance.',
+      'A drone controlled by hand gestures.',
     description:
-      'An autonomous ground vehicle engineered for indoor mapping and waypoint navigation. Combines 2D LiDAR SLAM, IMU odometry fusion, and a custom web telemetry bridge for live mission monitoring.',
-    image: '', // TARUH LINK GAMBAR PROYEK DI SINI
+      'A DIY gesture-controlled quadcopter project exploring alternative approaches to drone control. Built around an ESP32 and MPU6050, the system aims to translate hand gestures into flight commands through a custom wireless controller. Currently under development, with a focus on flight stabilization, sensor integration, and gesture-based control.',
+
+    image: drone, 
     category: 'Robotics',
     specs: [
-      { label: 'Middleware', value: 'ROS2 Humble' },
-      { label: 'Compute', value: 'Jetson Orin Nano + ESP32' },
-      { label: 'Sensors', value: '2D RPLiDAR, 9-DOF IMU' },
+      { label: 'Flight Controller', value: 'ESP32 DevKit V1' },
+      { label: 'Sensors', value: 'MPU6050 (6-Axis IMU)' },
+      { label: 'Control', value: 'Wireless Gesture Control (ESP-NOW)' },
     ],
-    techStack: ['ROS2', 'C++', 'Python', 'ESP32', 'WebSockets'],
+    techStack: ['C++', 'ESP32', 'ESP-NOW'],
     demoUrl: '',
-    githubUrl: 'https://github.com/username/autonomous-rover-nav',
+    githubUrl: 'https://github.com/qiuFrrl/QuadcopterF450',
   },
   {
-    id: 'telemetry-ground-station',
-    name: 'Telemetry Ground Station',
+    id: 'domore',
+    name: 'Domore',
     summary:
-      'Low-latency web dashboard for live drone and rover telemetry, attitude, and mission control.',
+      'Desktop Companion reference from Dasai Mochi',
     description:
-      'A browser-based ground control interface built for field robotics operators. Streams real-time attitude, battery health, and GPS waypoints over WebSockets with dark-room contrast optimization.',
-    image: '', // TARUH LINK GAMBAR PROYEK DI SINI
+      'A compact ESP32-C3 desktop companion featuring an animated OLED interface, touch-based interaction, and Wi-Fi connectivity. Designed to be ur friend and simple interactions into a small embedded device.',
+    image: domore,
+    category: 'Robotics',
+    specs: [
+      { label: 'Microcontroller', value: 'ESP32-C3 SuperMini' },
+      { label: 'Display', value: '1.3" SH1106 OLED' },
+      { label: 'Connectivity', value: 'Wi-Fi (2.4 GHz)' },
+    ],
+    techStack: ['C', 'C++', 'Firebase'],
+    demoUrl: '',
+    githubUrl: 'https://github.com/qiuFrrl/Domore',
+  },
+  {
+    id: '8dof-quadruped',
+    name: 'QuadRuped (SOON)',
+    summary:
+      'SOON',
+    description:
+      'SOON',
+    image: quadruped, 
+    category: 'Robotics',
+    specs: [
+      { label: 'Actuators', value: '8× MG90S Servo Motors' },
+      { label: 'Degrees of Freedom', value: '8 DOF' },
+    ],
+    techStack: ['C++'],
+    demoUrl: '',
+    githubUrl: '',
+  },
+   {
+    id: 'nemubarang',
+    name: 'Nemu Barang',
+    summary:
+      'Lost and Found website',
+    description:
+      'This website is a platform for finding lost and found items. In this website, users can post lost and found items, and other users can help find them.',
+    image: nemubarang, 
     category: 'Web',
     specs: [
-      { label: 'Latency', value: '< 45ms WebSocket stream' },
-      { label: 'Architecture', value: 'React + Canvas HUD' },
-      { label: 'Protocol', value: 'MAVLink / JSON Bridge' },
+      { label: 'Frontend', value: 'React + Tailwind CSS' },
+      { label: 'Backend', value: 'Supabase' },
+      { label: 'Database', value: 'PostgreSQL' },
+      { label: 'Deployment', value: 'Vercel' },
     ],
-    techStack: ['React', 'Tailwind CSS', 'WebSockets', 'Node.js'],
-    demoUrl: 'https://example.com/telemetry-demo',
-    githubUrl: 'https://github.com/username/telemetry-ground-station',
+    techStack: ['React', 'Tailwind CSS', 'Supabase'],
+    demoUrl: 'https://nemubarang.vercel.app',
+    githubUrl: 'https://github.com/qiuFrrl/nemubarang',
   },
-  {
-    id: 'vision-arm-controller',
-    name: '6-DOF Vision Arm Controller',
+  { 
+    id: 'domoreweb',
+    name: 'Domore Web',
     summary:
-      'Inverse kinematics pipeline and stereo camera pick-and-place system for a 6-axis robotic arm.',
+      'A website for Domore',
     description:
-      'Integrates OpenCV object pose estimation with an analytical inverse kinematics solver to guide a 6-DOF desktop manipulator in real time.',
-    image: '', // TARUH LINK GAMBAR PROYEK DI SINI
-    category: 'Robotics',
+      'A website for Domore, send ur wifi and password and etc',
+    image: domoreweb,
+    category: 'Web',
     specs: [
-      { label: 'Degrees of Freedom', value: '6-Axis Serial Bus' },
-      { label: 'Vision', value: 'OpenCV Pose Estimation' },
-      { label: 'Control Loop', value: '100 Hz Kinematics' },
+      { label: 'Frontend', value: 'React + Tailwind CSS' },
+      { label: 'Backend', value: 'Firebase' },
+      { label: 'Database', value: 'NoSQL' },
+      { label: 'Deployment', value: 'Vercel' },
     ],
-    techStack: ['Python', 'OpenCV', 'C++', 'STM32', 'React'],
-    demoUrl: '',
-    githubUrl: 'https://github.com/username/vision-arm-controller',
-  },
+    techStack: ['React', 'Tailwind CSS', 'Firebase'],
+    demoUrl: 'https://domoredesk.vercel.app',
+    githubUrl: 'https://github.com/qiuFrrl/DomoreWeb',
+  }, 
 ]
