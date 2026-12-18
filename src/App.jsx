@@ -1,4 +1,5 @@
 import { Footer, Navbar } from '@/components/layout'
+import { Analytics } from '@vercel/analytics/react'
 import {
   ContactSection,
   HeroSection,
@@ -20,6 +21,7 @@ export function App() {
         <ProjectsSection />
         <SkillsSection />
         <ContactSection />
+        <Analytics />
       </main>
       <Footer />
     </div>
