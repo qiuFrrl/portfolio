@@ -1,0 +1,86 @@
+# Dokumentasi Penggunaan AI
+
+Dokumen ini merangkum proses pembuatan web portofolio (*Web & Robotics Engineering*) menggunakan bantuan AI Agent secara bertahap, mulai dari perancangan sistem desain hingga finalisasi dan perbaikan bug.
+
+---
+
+## 1. Skill Agent yang Digunakan
+
+Selama pengembangan proyek ini, AI Agent menggunakan dua skill utama dari `.agents/skills/`:
+
+1. **`frontend-design`** (`.agents/skills/frontend-design/SKILL.md`)
+   - Menetapkan arah visual yang terinspirasi dari **dji.com** (*precision industrial minimalism*: dominan gelap, ruang negatif luas, hero fullscreen, dan gerak yang terkendali).
+   - Memilih pasangan tipografi **Space Grotesk** (display/heading) dan **Inter** (body/UI) serta menghindari dekorasi berlebihan atau pola tampilan generik.
+
+2. **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`)
+   - Menjalankan pencarian sistem desain (`scripts/search.py`) untuk referensi gaya minimalis (*Minimalism & Swiss Style*) dan pairing tipografi.
+   - Menerapkan standar UX & aksesibilitas: dukungan `prefers-reduced-motion`, fokus keyboard (`:focus-visible`), target sentuh minimal `44×44px` pada tombol navigasi/kontrol, HTML semantik, dan kontras teks yang jelas di mode gelap.
+
+---
+
+## 2. Aturan Arsitektur yang Diterapkan
+
+Seluruh kode dibangun mengikuti aturan berikut:
+- **Satu file = satu tanggung jawab** (ringkas dan mudah dibaca).
+- **Satu komponen per file** dengan penamaan `PascalCase`.
+- **Section hanya merakit sub-komponen kecil** (`src/sections/`).
+- **Pemisahan data**: seluruh teks, profil, daftar proyek, tech stack, dan kontak disimpan di `src/data/` tanpa hardcode di komponen.
+- **Pemisahan logika**: logika scroll, `IntersectionObserver`, media query, scroll lock, dan animasi marquee dipisah ke custom hooks di `src/hooks/`.
+- **Konstanta animasi terpusat** di `src/constants/` (`transitions.js` & `variants.js`).
+- **Barrel export (`index.js`)** di setiap folder dan **absolute import (`@/*`)**.
+
+---
+
+## 3. Ringkasan Percakapan & Tahapan Pengembangan
+
+### Tahap 0 — Perencanaan & Design System
+- **Klarifikasi kebutuhan**:
+  - Bahasa konten ditetapkan menggunakan **Bahasa Inggris**.
+  - Palet warna: **Pure Obsidian (`#000000`)**, **Deep Carbon (`#0A0C10`)**, **Monochrome Silver (`#E4E4E7`)**, dan aksen **Navy Blue (`#1E3A8A` / `#2563EB`)**.
+  - Interaksi kartu proyek: membuka **Modal Detail** (spesifikasi, tech stack, link demo opsional, dan GitHub).
+  - Field tahun pengerjaan pada proyek dihapus, dan slot gambar disiapkan kosong terlebih dahulu agar mudah diisi link/aset gambar sendiri.
+- Menyusun pohon folder lengkap beserta tanggung jawab setiap file sebelum menulis kode.
+
+### Tahap 1 — Setup Dasar
+- Mengonfigurasi absolute import `@/*` di `jsconfig.json` dan `vite.config.js`.
+- Memasang Google Fonts (`Space Grotesk` & `Inter`) di `index.html` dan token tema di `src/styles/tokens.css` & `base.css`.
+- Membuat custom hooks (`useScrollPosition`, `useActiveSection`, `useMediaQuery` berbasis `useSyncExternalStore`, `useBodyScrollLock`) dan komponen UI dasar (`Container`, `SectionHeading`, `Button`, `Badge`, `Reveal`).
+
+### Tahap 2 — Layout & Hero Section
+- Membangun `Navbar` (transparan di atas, glassmorphic saat di-scroll), `NavLinks`, `MobileMenu`, `Footer`, dan `HeroSection` fullscreen dengan scroll cue.
+- **Revisi**: Menghapus logo/ikon brand pada header sehingga hanya menampilkan teks brand minimalis.
+
+### Tahap 3 — Profile Section
+- Membangun `ProfileSection` dengan `ProfileBio` dan slot foto profil.
+- **Revisi**: Menghapus 2 kartu fokus bidang agar lebih ringkas, menambahkan field `name` pada `src/data/profile.js`, dan menempatkan bingkai foto profil bulat kecil (`ProfileAvatar`) di pojok kanan atas section.
+
+### Tahap 4 — Projects Section
+- Membangun `src/data/projects.js` sehingga penambahan proyek baru cukup dengan menambah 1 objek ke array `PROJECTS`.
+- Membangun `ProjectCard`, `ProjectModal`, dan `ProjectSpecs` (mengganti ikon `Github` yang tidak tersedia di `lucide-react` versi terpasang menjadi `GitBranch`).
+- **Revisi 1 (Marquee)**: Mengubah tata letak kartu proyek menjadi **marquee horizontal** yang bergerak pelan dan looping tanpa putus, dipisahkan ke hook generik `useMarquee` (`src/hooks/useMarquee.js`) dan komponen reusable `Marquee` (`src/components/ui/Marquee.jsx`) dengan:
+  - Efek fade di tepi kiri & kanan (`mask-image`).
+  - Pause otomatis saat hover (desktop) atau sentuh (mobile).
+  - Dukungan drag/swipe manual lalu lanjut auto-scroll.
+  - Tombol kontrol langkah `<` dan `>`.
+- **Revisi 2**: Menghapus filter kategori proyek (`All`, `Web`, dll) agar langsung menampilkan seluruh proyek dari array.
+
+### Tahap 5 — Tech Stack Section
+- **Revisi**: Mengubah section *Skills* menjadi **Tech Stack** tanpa kotak card (`SkillGroup` & `SkillItem` berbentuk pill berikon `lucide-react`).
+- Mengisi daftar teknologi sesuai stack yang digunakan: `C++`, `C`, `Python`, `JavaScript`, `HTML`, `CSS`, `React`, `Tailwind CSS`, `Node.js`, `MySQL`, `Supabase`, `ESP32`, `Arduino`, `PlatformIO`, `Git`, `GitHub`, dan `VS Code`.
+
+### Tahap 6 — Contact Section & Finalisasi
+- **Revisi**: Menyederhanakan section kontak agar tidak menggunakan card besar; menampilkan status ketersediaan, lokasi, serta daftar tautan teks sederhana (`ContactLinks.jsx`) dengan `href` untuk Email (`mailto:`), GitHub, LinkedIn, dan Instagram.
+- Menghapus tombol CTA *Get in Touch* di `Navbar` dan `MobileMenu`.
+
+### Perbaikan Bug Warna Deskripsi Modal (`text-base` vs `--color-base`)
+- **Masalah**: Teks deskripsi di `ProjectModal` tampak hitam di atas latar gelap saat dilihat di browser.
+- **Penyebab**: Token `--color-base: var(--bg-base)` (`#000000`) di `src/styles/tokens.css` otomatis menghasilkan utility warna `text-base` di Tailwind CSS v4, sehingga menimpa utility ukuran font `text-base` / `sm:text-base` menjadi `color: #000000`.
+- **Solusi**: Mengganti nama token `--color-base` menjadi `--color-obsidian` di seluruh komponen terkait, serta menggunakan warna `text-silver` (`#E4E4E7`) untuk deskripsi di `ProjectModal.jsx`.
+
+---
+
+## 4. Verifikasi Kualitas
+
+Setiap tahap dan revisi diverifikasi menggunakan perintah berikut hingga lolos tanpa error:
+- `npm run build` (Vite production build)
+- `npm run lint` (ESLint check)
