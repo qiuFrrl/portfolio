@@ -28,3 +28,12 @@ export const DRONE_FLIGHT = {
   flyTargetOffset: [5.4, 1.8, -7.5],
   flyTurnRotation: [0.22, -1.15, -0.45],
 }
+
+// EDIT: Konfigurasi drone saat modal project drone dibuka & ditutup
+export const DRONE_MODAL = {
+  entryPosition: [-4.5, 2.4, 1.2],
+  cornerScale: 0.36,
+  cornerRotation: [0.25, 0.5, -0.06],
+  exitOffset: [5.2, 2.4, -6.5],
+  exitDurationMs: 850,
+}

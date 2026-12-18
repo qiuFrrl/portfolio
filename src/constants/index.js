@@ -17,4 +17,5 @@ export {
   DRONE_COLORS,
   DRONE_MOTION,
   DRONE_FLIGHT,
+  DRONE_MODAL,
 } from '@/constants/heroDrone'

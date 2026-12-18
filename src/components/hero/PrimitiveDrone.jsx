@@ -12,22 +12,26 @@ const MOTOR_POSITIONS = [
 ]
 
 /**
- * Procedural quadcopter fallback with spinning propellers and scroll flight.
+ * Procedural quadcopter fallback with spinning propellers and scroll/modal flight.
  */
-export function PrimitiveDrone({ progressRef, reducedMotion }) {
+export function PrimitiveDrone({ progressRef, modalPhase, reducedMotion }) {
   const rootRef = useRef(null)
   const smoothedRef = useRef(0)
+  const modeRef = useRef('hero')
   const propRefs = useRef([])
 
   useFrame((state, delta) => {
-    updateDroneRootTransform(
-      rootRef.current,
+    updateDroneRootTransform({
+      root: rootRef.current,
       smoothedRef,
-      progressRef.current,
-      state.clock.elapsedTime,
+      modeRef,
+      targetProgress: progressRef.current,
+      modalPhase,
+      viewport: state.viewport,
+      elapsed: state.clock.elapsedTime,
       delta,
-      reducedMotion
-    )
+      reducedMotion,
+    })
 
     if (!reducedMotion) {
       propRefs.current.forEach((prop, idx) => {

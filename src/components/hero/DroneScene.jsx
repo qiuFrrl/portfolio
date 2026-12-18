@@ -19,7 +19,7 @@ class ModelErrorBoundary extends Component {
 /**
  * 3D lighting rig and GLB-with-primitive-fallback drone switcher.
  */
-export function DroneScene({ progressRef, reducedMotion }) {
+export function DroneScene({ progressRef, modalPhase, reducedMotion }) {
   const [hasGltf, setHasGltf] = useState(false)
 
   useEffect(() => {
@@ -40,6 +40,7 @@ export function DroneScene({ progressRef, reducedMotion }) {
   const fallback = (
     <PrimitiveDrone
       progressRef={progressRef}
+      modalPhase={modalPhase}
       reducedMotion={reducedMotion}
     />
   )
@@ -54,7 +55,11 @@ export function DroneScene({ progressRef, reducedMotion }) {
       {hasGltf ? (
         <ModelErrorBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <GltfDrone progressRef={progressRef} reducedMotion={reducedMotion} />
+            <GltfDrone
+              progressRef={progressRef}
+              modalPhase={modalPhase}
+              reducedMotion={reducedMotion}
+            />
           </Suspense>
         </ModelErrorBoundary>
       ) : (
