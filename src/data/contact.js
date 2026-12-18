@@ -1,32 +1,32 @@
 export const CONTACT_DATA = {
   title: 'Contact',
   subtitle:
-    'Available for web engineering, robotics prototyping, and technical collaborations.',
-  // TARUH ALAMAT EMAIL KAMU DI SINI
-  email: 'hello@example.com',
+    'Available for robotics prototyping, and technical collaborations.',
+
+  email: 'rffarrel2@gmail.com',
   availability: 'Open to collaborations & engineering roles',
   location: 'Indonesia',
-  // TARUH LINK SOSIAL MEDIA KAMU DI SINI
+  
   socials: [
     {
       id: 'github',
       label: 'GitHub',
-      handle: '@username',
-      href: 'https://github.com/username',
+      handle: '@qiuFrrl',
+      href: 'https://github.com/qiuFrrl',
       icon: 'git',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      handle: 'in/username',
-      href: 'https://linkedin.com/in/username',
+      handle: 'in/m-farrel-rizqierli-fairuz',
+      href: 'https://linkedin.com/in/m-farrel-rizqierli-fairuz-7b75933a1',
       icon: 'briefcase',
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      handle: '@username',
-      href: 'https://instagram.com/username',
+      handle: '@rightyooo',
+      href: 'https://instagram.com/rightyooo',
       icon: 'at',
     },
   ],
