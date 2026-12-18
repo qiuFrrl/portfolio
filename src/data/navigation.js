@@ -8,5 +8,5 @@ export const NAV_LINKS = [
 ]
 
 export const FOOTER_DATA = {
-  note: 'Engineered for web & autonomous systems.',
+  note: 'Built around embedded systems & robotics.',
 }
