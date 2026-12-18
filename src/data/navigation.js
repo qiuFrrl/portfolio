@@ -7,11 +7,6 @@ export const NAV_LINKS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
-export const NAV_CTA = {
-  label: 'Get in Touch',
-  href: '#contact',
-}
-
 export const FOOTER_DATA = {
   note: 'Engineered for web & autonomous systems.',
 }

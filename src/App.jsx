@@ -1,5 +1,6 @@
 import { Footer, Navbar } from '@/components/layout'
 import {
+  ContactSection,
   HeroSection,
   ProfileSection,
   ProjectsSection,
@@ -18,7 +19,7 @@ export function App() {
         <ProfileSection />
         <ProjectsSection />
         <SkillsSection />
-        <div id="contact" />
+        <ContactSection />
       </main>
       <Footer />
     </div>

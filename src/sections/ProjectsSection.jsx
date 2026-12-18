@@ -1,21 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Container, Reveal, SectionHeading } from '@/components/ui'
-import { ProjectFilter, ProjectGrid, ProjectModal } from '@/components/project'
+import { ProjectGrid, ProjectModal } from '@/components/project'
 import { PROJECTS, PROJECTS_SECTION_DATA } from '@/data'
-import { filterProjectsByCategory, getProjectCategories } from '@/utils'
 
 /**
- * Projects section assembling category filter, project grid, and detail modal.
+ * Projects section assembling project marquee and detail modal.
  */
 export function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
-
-  const categories = useMemo(() => getProjectCategories(PROJECTS), [])
-  const filteredProjects = useMemo(
-    () => filterProjectsByCategory(PROJECTS, activeCategory),
-    [activeCategory]
-  )
 
   return (
     <section
@@ -31,13 +23,8 @@ export function ProjectsSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <ProjectFilter
-            categories={categories}
-            activeCategory={activeCategory}
-            onSelect={setActiveCategory}
-          />
           <ProjectGrid
-            projects={filteredProjects}
+            projects={PROJECTS}
             onSelectProject={setSelectedProject}
           />
         </Reveal>

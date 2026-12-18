@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { Button, Container } from '@/components/ui'
+import { Container } from '@/components/ui'
 import { MobileMenu } from '@/components/layout/MobileMenu'
 import { NavLinks } from '@/components/layout/NavLinks'
-import { BRAND_NAME, NAV_CTA, NAV_LINKS } from '@/data'
+import { BRAND_NAME, NAV_LINKS } from '@/data'
 import { useActiveSection, useScrollPosition } from '@/hooks'
 import { cn } from '@/utils'
 
@@ -35,32 +35,22 @@ export function Navbar() {
 
         <NavLinks links={NAV_LINKS} activeId={activeId} />
 
-        <div className="flex items-center gap-3">
-          <Button
-            href={NAV_CTA.href}
-            variant="ghost"
-            className="hidden px-4 py-2 text-xs md:inline-flex"
-          >
-            {NAV_CTA.label}
-          </Button>
-          <button
-            type="button"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-primary transition-colors hover:bg-white/5 md:hidden"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-primary transition-colors hover:bg-white/5 md:hidden"
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </Container>
 
       <MobileMenu
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         links={NAV_LINKS}
-        cta={NAV_CTA}
       />
     </header>
   )
