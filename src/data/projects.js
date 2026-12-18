@@ -1,7 +1,7 @@
 export const PROJECTS_SECTION_DATA = {
   title: 'Projects',
   subtitle:
-    'Selected systems across web platforms and autonomous robotics. Select any project to inspect specifications.',
+    'Selected systems across web platforms and robotics. Select any project to inspect specifications.',
 }
 
 /**
