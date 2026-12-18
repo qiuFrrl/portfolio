@@ -1,8 +1,11 @@
+import { Suspense, lazy } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Button, Container } from '@/components/ui'
 import { fadeUp, staggerContainer } from '@/constants'
 import { HERO_DATA } from '@/data'
+
+const HeroDrone = lazy(() => import('@/components/hero/HeroDrone'))
 
 /**
  * Fullscreen DJI-inspired hero section with obsidian atmosphere and smooth scroll cue.
@@ -32,6 +35,10 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-base/40 via-transparent to-base"
       />
+
+      <Suspense fallback={null}>
+        <HeroDrone />
+      </Suspense>
 
       <Container className="relative z-10 py-20 text-center">
         <motion.div

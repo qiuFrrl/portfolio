@@ -77,6 +77,18 @@ Seluruh kode dibangun mengikuti aturan berikut:
 - **Penyebab**: Token `--color-base: var(--bg-base)` (`#000000`) di `src/styles/tokens.css` otomatis menghasilkan utility warna `text-base` di Tailwind CSS v4, sehingga menimpa utility ukuran font `text-base` / `sm:text-base` menjadi `color: #000000`.
 - **Solusi**: Mengganti nama token `--color-base` menjadi `--color-obsidian` di seluruh komponen terkait, serta menggunakan warna `text-silver` (`#E4E4E7`) untuk deskripsi di `ProjectModal.jsx`.
 
+### Penambahan Drone 3D di Hero Section (`HeroDrone`)
+- **Teknologi**: `@react-three/fiber`, `@react-three/drei`, dan `three` yang di-lazy-load di `src/sections/HeroSection.jsx` tanpa mengubah layout atau komponen lain.
+- **Arsitektur**:
+  - `src/constants/heroDrone.js`: Konfigurasi path model (`/models/drone.glb`), warna tema (Obsidian, Silver, Navy Blue), kecepatan idle/lerp, dan lintasan terbang.
+  - `src/hooks/useHeroScrollProgress.js`: Menghitung progres scroll `clamp(window.scrollY / heroHeight, 0, 1)` dan status `isActive` (`p < 1`).
+  - `src/utils/droneAnimation.js`: Mengatur lerp halus animasi idle (melayang pelan) dan lintasan terbang saat scroll.
+  - `src/components/hero/` (`HeroDrone.jsx`, `DroneScene.jsx`, `GltfDrone.jsx`, `PrimitiveDrone.jsx`): `<Canvas>` `fixed`, transparan, `pointer-events-none`, di antara background dan teks Hero (`z-[5]`), dengan fallback quadcopter prosedural jika `/public/models/drone.glb` belum ada.
+- **Performa & Aksesibilitas**:
+  - Unmount `<Canvas>` saat `p >= 1` agar tidak membebani GPU di luar Hero.
+  - Mendukung `prefers-reduced-motion` (drone tampil statis tanpa rotasi/gerak).
+- **Revisi**: Menghapus animasi pecah komponen (*explode*) dan menggantinya dengan lintasan **terbang menjauh ke kejauhan sambil berbelok/miring (*banking*) dari kiri ke kanan** saat halaman di-scroll.
+
 ---
 
 ## 4. Verifikasi Kualitas

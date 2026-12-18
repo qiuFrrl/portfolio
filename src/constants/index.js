@@ -12,3 +12,9 @@ export {
   modalOverlay,
   modalContent,
 } from '@/constants/variants'
+export {
+  DRONE_MODEL_PATH,
+  DRONE_COLORS,
+  DRONE_MOTION,
+  DRONE_FLIGHT,
+} from '@/constants/heroDrone'
