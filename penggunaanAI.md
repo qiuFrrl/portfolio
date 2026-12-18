@@ -87,7 +87,10 @@ Seluruh kode dibangun mengikuti aturan berikut:
 - **Performa & Aksesibilitas**:
   - Unmount `<Canvas>` saat `p >= 1` agar tidak membebani GPU di luar Hero.
   - Mendukung `prefers-reduced-motion` (drone tampil statis tanpa rotasi/gerak).
-- **Revisi**: Menghapus animasi pecah komponen (*explode*) dan menggantinya dengan lintasan **terbang menjauh ke kejauhan sambil berbelok/miring (*banking*) dari kiri ke kanan** saat halaman di-scroll.
+- **Revisi 1**: Menghapus animasi pecah komponen (*explode*) dan menggantinya dengan lintasan **terbang menjauh ke kejauhan sambil berbelok/miring (*banking*) dari kiri ke kanan** saat halaman di-scroll.
+- **Revisi 2 (Interaksi Modal Proyek Drone & Perbaikan Bug)**:
+  - Memperbaiki bug klik terhalang dengan menerapkan `pointerEvents: 'none'` pada `<Canvas>` dan `gl.domElement`.
+  - Memperbaiki bug web sempat membeku saat animasi dimulai dengan mempertahankan `<Canvas>` tetap terpasang menggunakan `frameloop={isVisible ? 'always' : 'never'}` dan `visibility: hidden` (menghentikan render frame GPU saat idle di luar Hero tanpa re-create WebGL context).
 
 ---
 
