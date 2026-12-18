@@ -1,8 +1,8 @@
 import drone from '@/assets/images/Drone.jpg'
 import domore from '@/assets/images/Domore.jpg'
-import quadruped from '@/assets/images/quadRuped.jpeg'
+import quadruped from '@/assets/images/quadruped.jpeg'
 import nemubarang from '@/assets/images/Nemubarang.png'
-import domoreweb from '@/assets/images/WebDomore.png'
+import domoreweb from '@/assets/images/webDomore.png'
 
 export const PROJECTS_SECTION_DATA = {
   title: 'Projects',
