@@ -92,6 +92,24 @@ Seluruh kode dibangun mengikuti aturan berikut:
   - Memperbaiki bug klik terhalang dengan menerapkan `pointerEvents: 'none'` pada `<Canvas>` dan `gl.domElement`.
   - Memperbaiki bug web sempat membeku saat animasi dimulai dengan mempertahankan `<Canvas>` tetap terpasang menggunakan `frameloop={isVisible ? 'always' : 'never'}` dan `visibility: hidden` (menghentikan render frame GPU saat idle di luar Hero tanpa re-create WebGL context).
 
+### Audit, Brand Name & Reorganisasi Komponen 3D
+- **Audit web**: Mengevaluasi bug kecil (`from-base` yang belum diganti di `HeroSection.jsx`, meta title, ukuran gambar `Nemubarang.png`, serta konsistensi copywriting).
+- **Identitas Brand**: Mengubah `BRAND_NAME` di `src/data/navigation.js` dan `<title>` di `index.html` dari `Portfolio` menjadi **`Farrel`**.
+- **Folder `src/3d-component/`**: Memindahkan seluruh komponen 3D dari `src/components/hero/` ke folder terpusat `src/3d-component/` (dengan subfolder `drone/`, `3d-door/`, dan `3d-world/`) agar mudah menambah model/scene 3D baru ke depannya.
+
+### Section `My Labs` (`3d-door` & `3d-world`)
+- **Lokasi**: Ditambahkan tepat di bawah `ProjectsSection` (`src/sections/LabsSection.jsx`) dengan teks terpisah di `src/data/labs.js` dan konfigurasi di `src/constants/labsPortal.js`.
+- **Evolusi & Revisi Desain**:
+  1. **Versi awal**: Gerbang cahaya putih monolitik di dalam `src/3d-component/3d-world/`.
+  2. **Referensi gerbang lengkung**: Sempat dibuat menyerupai referensi gerbang langit penuh (langit biru, pilar, jembatan, emas).
+  3. **Pemisahan `3d-door` & penyederhanaan tema**: Nuansa celestial penuh dihapus; hanya siluet lengkung berukirnya yang diadaptasi ke folder baru **`src/3d-component/3d-door/`** (`ArchDoorFrame.jsx`, `DoorLeaves.jsx`, `DoorGate.jsx`) dengan `ExtrudeGeometry` dan dua daun pintu berengsel yang terbuka ke cahaya putih.
+  4. **Pintu Krem Elegan & Alam Semesta Kosmik**:
+     - Warna pintu diubah ke krem gading matte (`#d8cfc0` / `#e6dfd3`) dengan trim champagne (`#b8a484`).
+     - Menambahkan **`CelestialPath.jsx`** (jalanan batu slate gelap dengan lis krem tipis dan pelataran segi delapan yang kalem, tidak norak).
+     - Menambahkan **`Starfield.jsx`** (3 lapisan bintang berbasis sprite radial glow `CanvasTexture` yang berkilau lembut dengan `fog={false}`) dan **`NebulaBackdrop.jsx`** (pita *Milky Way* diagonal dan awan nebula tipis bernuansa sapphire, indigo, slate mist, serta sentuhan champagne hangat).
+  5. **Transisi Fullscreen**: Saat pintu atau tombol **Enter Lab** ditekan, `<Canvas>` melebar **fullscreen (`fixed inset-0`)**, pintu terbuka, layar memudar putih, lalu masuk ke tampilan fullscreen **Under Development** (dengan `useBodyScrollLock` dan dukungan tombol `Esc` / **Return to Portfolio**).
+- **Performa & Aksesibilitas**: `IntersectionObserver` pada `LabsWorld.jsx` otomatis mematikan render (`frameloop="never"`) saat section berada di luar layar, lazy-loaded via `React.lazy`, dan menghormati `prefers-reduced-motion`.
+
 ---
 
 ## 4. Verifikasi Kualitas
