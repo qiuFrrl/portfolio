@@ -1,7 +1,7 @@
 import { Component, Suspense, useEffect, useState } from 'react'
 import { DRONE_COLORS, DRONE_MODEL_PATH } from '@/constants'
-import { GltfDrone } from '@/components/hero/GltfDrone'
-import { PrimitiveDrone } from '@/components/hero/PrimitiveDrone'
+import { GltfDrone } from '@/3d-component/drone/GltfDrone'
+import { PrimitiveDrone } from '@/3d-component/drone/PrimitiveDrone'
 
 class ModelErrorBoundary extends Component {
   state = { hasError: false }

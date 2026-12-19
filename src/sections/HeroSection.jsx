@@ -5,7 +5,7 @@ import { Button, Container } from '@/components/ui'
 import { fadeUp, staggerContainer } from '@/constants'
 import { HERO_DATA } from '@/data'
 
-const HeroDrone = lazy(() => import('@/components/hero/HeroDrone'))
+const HeroDrone = lazy(() => import('@/3d-component/drone/HeroDrone'))
 
 /**
  * Fullscreen DJI-inspired hero section with obsidian atmosphere and smooth scroll cue.

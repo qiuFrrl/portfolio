@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { DRONE_MODAL } from '@/constants'
 import { useHeroScrollProgress } from '@/hooks'
 import { subscribeDroneModal } from '@/utils'
-import { DroneScene } from '@/components/hero/DroneScene'
+import { DroneScene } from '@/3d-component/drone/DroneScene'
 
 /**
  * Fixed transparent 3D drone overlay for Hero scroll and drone project modal.
