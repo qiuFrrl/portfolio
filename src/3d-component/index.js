@@ -1,1 +1,9 @@
 export { HeroDrone, DroneScene, GltfDrone, PrimitiveDrone } from '@/3d-component/drone'
+export {
+  LabsWorld,
+  PortalScene,
+  CelestialPath,
+  NebulaBackdrop,
+  Starfield,
+} from '@/3d-component/3d-world'
+export { DoorGate, ArchDoorFrame, DoorLeaves } from '@/3d-component/3d-door'

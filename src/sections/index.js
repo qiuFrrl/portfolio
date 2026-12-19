@@ -1,5 +1,6 @@
 export { HeroSection } from '@/sections/HeroSection'
 export { ProfileSection } from '@/sections/ProfileSection'
 export { ProjectsSection } from '@/sections/ProjectsSection'
+export { LabsSection } from '@/sections/LabsSection'
 export { SkillsSection } from '@/sections/SkillsSection'
 export { ContactSection } from '@/sections/ContactSection'

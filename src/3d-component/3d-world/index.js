@@ -1,0 +1,5 @@
+export { LabsWorld } from '@/3d-component/3d-world/LabsWorld'
+export { PortalScene } from '@/3d-component/3d-world/PortalScene'
+export { CelestialPath } from '@/3d-component/3d-world/CelestialPath'
+export { NebulaBackdrop } from '@/3d-component/3d-world/NebulaBackdrop'
+export { Starfield } from '@/3d-component/3d-world/Starfield'

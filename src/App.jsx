@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react'
 import {
   ContactSection,
   HeroSection,
+  LabsSection,
   ProfileSection,
   ProjectsSection,
   SkillsSection,
@@ -19,6 +20,7 @@ export function App() {
         <HeroSection />
         <ProfileSection />
         <ProjectsSection />
+        <LabsSection />
         <SkillsSection />
         <ContactSection />
         <Analytics />

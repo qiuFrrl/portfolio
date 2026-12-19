@@ -19,3 +19,8 @@ export {
   DRONE_FLIGHT,
   DRONE_MODAL,
 } from '@/constants/heroDrone'
+export {
+  PORTAL_COLORS,
+  PORTAL_MOTION,
+  PORTAL_CAMERA,
+} from '@/constants/labsPortal'
