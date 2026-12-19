@@ -1,4 +1,4 @@
-export const BRAND_NAME = 'Portfolio'
+export const BRAND_NAME = 'Farrel'
 
 export const NAV_LINKS = [
   { id: 'profile', label: 'Profile', href: '#profile' },
