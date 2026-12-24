@@ -7,3 +7,4 @@ export {
   Starfield,
 } from '@/3d-component/3d-world'
 export { DoorGate, ArchDoorFrame, DoorLeaves } from '@/3d-component/3d-door'
+export { PortalEffects } from '@/3d-component/effects'

@@ -1,16 +1,19 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { PORTAL_CAMERA, PORTAL_COLORS, PORTAL_MOTION } from '@/constants'
+import { useMediaQuery } from '@/hooks'
 import { DoorGate } from '@/3d-component/3d-door'
 import { CelestialPath } from '@/3d-component/3d-world/CelestialPath'
 import { NebulaBackdrop } from '@/3d-component/3d-world/NebulaBackdrop'
 import { Starfield } from '@/3d-component/3d-world/Starfield'
+import { PortalEffects } from '@/3d-component/effects'
 
 /**
  * Cosmic starry scene with understated celestial pathway and cream arched door.
  */
 export function PortalScene({ isHovered, isEntering, reducedMotion, onHover, onEnter }) {
   const { camera } = useThree()
+  const isMobile = useMediaQuery('(max-width: 767px)')
 
   useFrame((state, delta) => {
     const target = isEntering ? PORTAL_CAMERA.enterPosition : PORTAL_CAMERA.basePosition
@@ -52,6 +55,7 @@ export function PortalScene({ isHovered, isEntering, reducedMotion, onHover, onE
         onHover={onHover}
         onEnter={onEnter}
       />
+      <PortalEffects enabled={!isMobile && !reducedMotion} />
     </>
   )
 }

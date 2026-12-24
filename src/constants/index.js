@@ -24,3 +24,4 @@ export {
   PORTAL_MOTION,
   PORTAL_CAMERA,
 } from '@/constants/labsPortal'
+export { PORTAL_POST_FX } from '@/constants/postprocessing'
