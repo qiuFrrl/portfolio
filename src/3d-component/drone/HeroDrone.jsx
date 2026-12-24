@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
-import { DRONE_MODAL } from '@/constants'
 import { useHeroScrollProgress } from '@/hooks'
-import { subscribeDroneModal } from '@/utils'
+import { useSceneStore } from '@/store'
 import { DroneScene } from '@/3d-component/drone/DroneScene'
 
 /**
@@ -12,28 +10,7 @@ import { DroneScene } from '@/3d-component/drone/DroneScene'
 export function HeroDrone() {
   const { progressRef, isActive } = useHeroScrollProgress()
   const reducedMotion = Boolean(useReducedMotion())
-  const [modalPhase, setModalPhase] = useState('closed')
-
-  useEffect(() => {
-    let timer = 0
-    const unsubscribe = subscribeDroneModal((isOpen) => {
-      clearTimeout(timer)
-      if (isOpen) {
-        setModalPhase('open')
-        return
-      }
-      setModalPhase((prev) => {
-        if (prev !== 'open') return 'closed'
-        if (reducedMotion) return 'closed'
-        timer = window.setTimeout(() => setModalPhase('closed'), DRONE_MODAL.exitDurationMs)
-        return 'leaving'
-      })
-    })
-    return () => {
-      clearTimeout(timer)
-      unsubscribe()
-    }
-  }, [reducedMotion])
+  const modalPhase = useSceneStore((state) => state.droneModalPhase)
 
   const isVisible = isActive || modalPhase !== 'closed'
   const zClass = modalPhase !== 'closed' ? 'z-[60]' : 'z-[5]'

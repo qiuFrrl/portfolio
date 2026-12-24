@@ -5,18 +5,24 @@ import { Badge } from '@/components/ui'
 import { ProjectSpecs } from '@/components/project/ProjectSpecs'
 import { modalContent, modalOverlay } from '@/constants'
 import { useBodyScrollLock } from '@/hooks'
-import { notifyDroneModal } from '@/utils'
+import { useSceneStore } from '@/store'
 
 /**
  * Accessible detail modal displaying project specs, tech stack, and links.
  */
 export function ProjectModal({ project, onClose }) {
   useBodyScrollLock(Boolean(project))
+  const openDroneModal = useSceneStore((state) => state.openDroneModal)
+  const closeDroneModal = useSceneStore((state) => state.closeDroneModal)
 
   useEffect(() => {
     const isDrone = Boolean(project?.name?.toLowerCase().includes('drone'))
-    notifyDroneModal(isDrone)
-  }, [project])
+    if (isDrone) {
+      openDroneModal()
+    } else {
+      closeDroneModal()
+    }
+  }, [project, openDroneModal, closeDroneModal])
 
   useEffect(() => {
     if (!project) return undefined

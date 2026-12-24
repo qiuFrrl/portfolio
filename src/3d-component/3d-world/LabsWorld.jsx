@@ -2,16 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { useReducedMotion } from 'motion/react'
 import { PORTAL_CAMERA } from '@/constants'
+import { useSceneStore } from '@/store'
 import { PortalScene } from '@/3d-component/3d-world/PortalScene'
 
 /**
  * Interactive 3D world canvas that expands fullscreen when entering the gate.
  */
-export function LabsWorld({ isEntering, onEnter }) {
+export function LabsWorld() {
   const containerRef = useRef(null)
   const reducedMotion = Boolean(useReducedMotion())
+  const labsPhase = useSceneStore((state) => state.labsPhase)
+  const enterLabs = useSceneStore((state) => state.enterLabs)
   const [isInView, setIsInView] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
+
+  const isEntering = labsPhase === 'entering'
 
   useEffect(() => {
     const el = containerRef.current
@@ -49,7 +54,7 @@ export function LabsWorld({ isEntering, onEnter }) {
           isEntering={isEntering}
           reducedMotion={reducedMotion}
           onHover={setIsHovered}
-          onEnter={onEnter}
+          onEnter={enterLabs}
         />
       </Canvas>
     </div>
