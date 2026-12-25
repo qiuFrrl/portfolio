@@ -14,7 +14,7 @@ function makeFaceTexture(expression, isBlinking) {
 }
 
 /**
- * Pure-black OLED screen displaying Domore's blinking white facial expression.
+ * Pure-black OLED screen placed cleanly in front of the bezel so the face is crisp.
  */
 export function DomoreScreen({ expression, reducedMotion }) {
   const blinkRef = useRef({ nextAt: 2.6, endAt: 0, active: false })
@@ -45,16 +45,9 @@ export function DomoreScreen({ expression, reducedMotion }) {
   const activeTex = isBlinking && expression !== 'happy' ? blinkTex : openTex
 
   return (
-    <mesh position={[0, 0.02, 0.722]}>
-      <planeGeometry args={[1.18, 0.6]} />
-      <meshStandardMaterial
-        map={activeTex}
-        emissive="#ffffff"
-        emissiveMap={activeTex}
-        emissiveIntensity={0.85}
-        roughness={0.22}
-        metalness={0.1}
-      />
+    <mesh position={[0, 0.73, 0.732]}>
+      <planeGeometry args={[1.14, 0.62]} />
+      <meshBasicMaterial map={activeTex} toneMapped={false} />
     </mesh>
   )
 }

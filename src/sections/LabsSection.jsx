@@ -8,7 +8,7 @@ import { useBodyScrollLock } from '@/hooks'
 import { useSceneStore } from '@/store'
 
 const LabsWorld = lazy(() => import('@/3d-component/3d-world/LabsWorld'))
-const ZeroGLab = lazy(() => import('@/sketch/zero-g-lab/ZeroGLab'))
+const InsideWorld = lazy(() => import('@/3d-component/inside-3d-world/InsideWorld'))
 
 /**
  * My Labs section with cream arched 3D door transitioning fullscreen into Zero-G Tech Lab.
@@ -94,18 +94,17 @@ export function LabsSection() {
         )}
       </AnimatePresence>
 
-      {/* Lazy-loaded fullscreen Zero-G Tech Lab (Rapier physics) */}
+      {/* Lazy-loaded fullscreen infinite white 3D world */}
       <AnimatePresence>
         {phase === 'inside' && (
           <Suspense
             fallback={
-              <div className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#f8fafc] text-[#0f172a]">
-                <p className="font-heading text-lg font-medium">Loading Zero-G Tech Lab...</p>
-                <p className="mt-1 text-xs text-[#64748b]">Initializing 3D physics engine</p>
+              <div className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-white text-[#0f172a]">
+                <p className="font-heading text-lg font-medium">Entering Lab...</p>
               </div>
             }
           >
-            <ZeroGLab key="zero-g-lab" onExit={exitLabs} />
+            <InsideWorld key="inside-world" onExit={exitLabs} />
           </Suspense>
         )}
       </AnimatePresence>

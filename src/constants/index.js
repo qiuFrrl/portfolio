@@ -25,8 +25,3 @@ export {
   PORTAL_CAMERA,
 } from '@/constants/labsPortal'
 export { PORTAL_POST_FX } from '@/constants/postprocessing'
-export {
-  ZERO_G_COLORS,
-  ZERO_G_PHYSICS,
-  ZERO_G_CAMERA,
-} from '@/constants/zeroGLab'

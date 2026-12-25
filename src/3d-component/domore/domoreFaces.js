@@ -16,55 +16,73 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 }
 
 /**
- * Draws a crisp monochrome OLED face inspired by Dasai Mochi onto a 2D canvas.
+ * Draws Domore's OLED face referencing src/assets/images/Domore.jpg:
+ * chunky rounded-block white eyes with a small curved smile on pure black.
  */
 export function drawDomoreFace(ctx, expression = 'normal', isBlinking = false) {
   const { width, height } = ctx.canvas
-  ctx.fillStyle = '#040406'
+  ctx.fillStyle = '#030406'
   ctx.fillRect(0, 0, width, height)
 
-  ctx.fillStyle = '#f8fafc'
-  ctx.strokeStyle = '#f8fafc'
+  ctx.fillStyle = '#ffffff'
+  ctx.strokeStyle = '#ffffff'
   ctx.lineCap = 'round'
-  ctx.lineWidth = 10
 
-  const lx = 78
-  const rx = 178
-  const cy = 62
+  const cx = width / 2
+  const lx = cx - 54
+  const rx = cx + 54
+  const eyeY = 58
 
   if (isBlinking) {
-    drawRoundedRect(ctx, lx - 22, cy - 3, 44, 7, 3)
-    drawRoundedRect(ctx, rx - 22, cy - 3, 44, 7, 3)
+    drawRoundedRect(ctx, lx - 22, eyeY - 4, 44, 8, 4)
+    drawRoundedRect(ctx, rx - 22, eyeY - 4, 44, 8, 4)
+    ctx.lineWidth = 10
+    ctx.beginPath()
+    ctx.arc(cx, 72, 16, 0.2 * Math.PI, 0.8 * Math.PI)
+    ctx.stroke()
     return
   }
 
   if (expression === 'happy') {
+    ctx.lineWidth = 12
     ctx.beginPath()
-    ctx.arc(lx, cy + 8, 20, Math.PI * 1.15, Math.PI * 1.85)
+    ctx.arc(lx, eyeY + 8, 19, Math.PI * 1.15, Math.PI * 1.85)
     ctx.stroke()
     ctx.beginPath()
-    ctx.arc(rx, cy + 8, 20, Math.PI * 1.15, Math.PI * 1.85)
+    ctx.arc(rx, eyeY + 8, 19, Math.PI * 1.15, Math.PI * 1.85)
     ctx.stroke()
-    ctx.lineWidth = 6
+    ctx.lineWidth = 10
     ctx.beginPath()
-    ctx.arc(width / 2, cy + 26, 12, 0.15 * Math.PI, 0.85 * Math.PI)
+    ctx.arc(cx, 70, 17, 0.18 * Math.PI, 0.82 * Math.PI)
     ctx.stroke()
     return
   }
 
   if (expression === 'wink') {
-    drawRoundedRect(ctx, lx - 18, cy - 22, 36, 44, 14)
-    drawRoundedRect(ctx, rx - 22, cy - 3, 44, 8, 4)
+    drawRoundedRect(ctx, lx - 21, eyeY - 24, 42, 46, 12)
+    drawRoundedRect(ctx, rx - 22, eyeY - 4, 44, 9, 4)
+    ctx.lineWidth = 10
+    ctx.beginPath()
+    ctx.arc(cx, 72, 16, 0.2 * Math.PI, 0.8 * Math.PI)
+    ctx.stroke()
     return
   }
 
   if (expression === 'curious') {
-    drawRoundedRect(ctx, lx - 16, cy - 16, 32, 34, 12)
-    drawRoundedRect(ctx, rx - 20, cy - 26, 40, 50, 15)
+    drawRoundedRect(ctx, lx - 18, eyeY - 18, 36, 36, 10)
+    drawRoundedRect(ctx, rx - 22, eyeY - 27, 44, 52, 13)
+    ctx.lineWidth = 8
+    ctx.beginPath()
+    ctx.arc(cx, 84, 7, 0, Math.PI * 2)
+    ctx.stroke()
     return
   }
 
-  // Default calm normal eyes
-  drawRoundedRect(ctx, lx - 18, cy - 22, 36, 44, 14)
-  drawRoundedRect(ctx, rx - 18, cy - 22, 36, 44, 14)
+  // Default signature face matching Domore.jpg: two chunky rounded eyes + small smile
+  drawRoundedRect(ctx, lx - 21, eyeY - 24, 42, 46, 12)
+  drawRoundedRect(ctx, rx - 21, eyeY - 24, 42, 46, 12)
+  ctx.lineWidth = 10
+  ctx.beginPath()
+  ctx.arc(cx, 72, 16, 0.2 * Math.PI, 0.8 * Math.PI)
+  ctx.stroke()
 }

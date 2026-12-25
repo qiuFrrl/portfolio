@@ -1,0 +1,2 @@
+export { InsideWorld } from '@/3d-component/inside-3d-world/InsideWorld'
+export { InsideWorldScene } from '@/3d-component/inside-3d-world/InsideWorldScene'
