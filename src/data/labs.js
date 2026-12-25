@@ -6,7 +6,7 @@ export const LABS_DATA = {
   enterLabel: 'Enter Lab',
   returnLabel: 'Return to Portfolio',
   roomTitle: 'Zero-G Tech Lab',
-  roomHint: 'Click any module to push it · Drag to orbit',
+  roomHint: 'Click Domore to change expression · Click modules to push · Drag to orbit',
   pulseLabel: 'Pulse',
 }
 
@@ -17,7 +17,7 @@ export const ZERO_G_MODULES = [
   { id: 'servo', label: 'MG90S', tag: 'SERVO', position: [2.7, 0.9, 0.2], size: [1.38, 0.68, 0.42], accent: 'navy' },
   { id: 'oled', label: 'SH1106', tag: 'OLED', position: [-1.8, -0.9, 0.5], size: [1.42, 0.68, 0.38], accent: 'silver' },
   { id: 'espnow', label: 'ESP-NOW', tag: 'RF', position: [1.5, -1.1, -0.2], size: [1.52, 0.68, 0.4], accent: 'navy' },
-  { id: 'cpp', label: 'C / C++', tag: 'CODE', position: [-0.2, 0.1, 0.7], size: [1.38, 0.64, 0.38], accent: 'silver' },
+  { id: 'cpp', label: 'C / C++', tag: 'CODE', position: [-0.2, -1.6, 0.9], size: [1.38, 0.64, 0.38], accent: 'silver' },
   { id: 'react', label: 'React', tag: 'WEB', position: [2.2, -0.1, -0.9], size: [1.32, 0.64, 0.38], accent: 'navy' },
   { id: 'firebase', label: 'Firebase', tag: 'DB', position: [-3.1, -0.2, -0.7], size: [1.46, 0.66, 0.38], accent: 'silver' },
 ]

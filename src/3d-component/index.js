@@ -8,3 +8,4 @@ export {
 } from '@/3d-component/3d-world'
 export { DoorGate, ArchDoorFrame, DoorLeaves } from '@/3d-component/3d-door'
 export { PortalEffects } from '@/3d-component/effects'
+export { DomoreModel, DomoreScreen, DOMORE_EXPRESSIONS } from '@/3d-component/domore'
