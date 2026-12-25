@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Button, Container, Reveal, SectionHeading } from '@/components/ui'
 import { PORTAL_MOTION } from '@/constants'
@@ -8,9 +8,10 @@ import { useBodyScrollLock } from '@/hooks'
 import { useSceneStore } from '@/store'
 
 const LabsWorld = lazy(() => import('@/3d-component/3d-world/LabsWorld'))
+const ZeroGLab = lazy(() => import('@/sketch/zero-g-lab/ZeroGLab'))
 
 /**
- * My Labs section with cream arched 3D door transitioning fullscreen into Under Development.
+ * My Labs section with cream arched 3D door transitioning fullscreen into Zero-G Tech Lab.
  */
 export function LabsSection() {
   const reducedMotion = Boolean(useReducedMotion())
@@ -35,8 +36,6 @@ export function LabsSection() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [phase, exitLabs])
-
-  const handleEnter = enterLabs
 
   return (
     <section
@@ -70,7 +69,7 @@ export function LabsSection() {
                 {LABS_DATA.hint}
               </p>
               <Button
-                onClick={handleEnter}
+                onClick={enterLabs}
                 variant="silver"
                 className="pointer-events-auto"
               >
@@ -95,31 +94,19 @@ export function LabsSection() {
         )}
       </AnimatePresence>
 
-      {/* Fullscreen Under Development view */}
+      {/* Lazy-loaded fullscreen Zero-G Tech Lab (Rapier physics) */}
       <AnimatePresence>
         {phase === 'inside' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-white px-6 text-center text-[#0a0c10]"
+          <Suspense
+            fallback={
+              <div className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#f8fafc] text-[#0f172a]">
+                <p className="font-heading text-lg font-medium">Loading Zero-G Tech Lab...</p>
+                <p className="mt-1 text-xs text-[#64748b]">Initializing 3D physics engine</p>
+              </div>
+            }
           >
-            <h3 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-              {LABS_DATA.underDevTitle}
-            </h3>
-            <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#475569] sm:text-base">
-              {LABS_DATA.underDevMessage}
-            </p>
-            <button
-              type="button"
-              onClick={exitLabs}
-              className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0a0c10] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-85"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              {LABS_DATA.returnLabel}
-            </button>
-          </motion.div>
+            <ZeroGLab key="zero-g-lab" onExit={exitLabs} />
+          </Suspense>
         )}
       </AnimatePresence>
     </section>
