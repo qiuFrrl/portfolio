@@ -3,10 +3,10 @@ export const FP_CONFIG = {
   eyeHeight: 1.62,
   walkSpeed: 4.2,
   spawnPosition: [0, 0, 5.2],
-  // Batas sudut pandang atas-bawah (radian) agar kamera tidak terbalik
-  minPolarAngle: 0.22,
-  maxPolarAngle: Math.PI - 0.22,
-  maxPitch: Math.PI / 2 - 0.22,
+  // Batas sudut pandang atas-bawah (radian) agar kamera mentok halus tanpa terbalik
+  minPolarAngle: 0.08,
+  maxPolarAngle: Math.PI - 0.08,
+  maxPitch: Math.PI / 2 - 0.08,
   // Head bob halus saat berjalan
   headBobFreq: 9.2,
   headBobAmp: 0.042,

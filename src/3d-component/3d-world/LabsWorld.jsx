@@ -30,7 +30,7 @@ export function LabsWorld() {
     return () => observer.disconnect()
   }, [])
 
-  const shouldRender = isInView || isEntering
+  const shouldRender = (isInView && labsPhase !== 'inside') || isEntering
 
   return (
     <div

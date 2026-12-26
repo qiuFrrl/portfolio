@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { PointerLockControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -61,6 +61,19 @@ export function FirstPersonController({
 
   const keysRef = useFirstPersonInput({ enabled: canMove, onInteract: handleInteract })
 
+  // Guard against Chromium/Windows pointer-lock mousemove spikes that cause camera flicks
+  useEffect(() => {
+    if (isTouch) return undefined
+    const filterSpike = (event) => {
+      if (!document.pointerLockElement) return
+      if (Math.abs(event.movementX) > 120 || Math.abs(event.movementY) > 120) {
+        event.stopImmediatePropagation()
+      }
+    }
+    document.addEventListener('mousemove', filterSpike, true)
+    return () => document.removeEventListener('mousemove', filterSpike, true)
+  }, [isTouch])
+
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
 
@@ -70,19 +83,9 @@ export function FirstPersonController({
       eulerRef.current.setFromQuaternion(camera.quaternion, 'YXZ')
     }
 
-    // Clamp vertical pitch cleanly in YXZ order so camera never flips or jitters
-    if (!isTouch) {
-      eulerRef.current.setFromQuaternion(camera.quaternion, 'YXZ')
-      const clampedX = THREE.MathUtils.clamp(
-        eulerRef.current.x,
-        -FP_CONFIG.maxPitch,
-        FP_CONFIG.maxPitch
-      )
-      if (clampedX !== eulerRef.current.x) {
-        eulerRef.current.x = clampedX
-        camera.quaternion.setFromEuler(eulerRef.current)
-      }
-    } else if (canMove) {
+    // On desktop, PointerLockControls owns rotation & cleanly clamps polar angles.
+    // On mobile touch, apply right-side swipe look deltas directly.
+    if (isTouch && canMove) {
       const { dx, dy } = lookDeltaRef.current
       if (dx !== 0 || dy !== 0) {
         eulerRef.current.y -= dx * FP_CONFIG.touchLookSensitivity
