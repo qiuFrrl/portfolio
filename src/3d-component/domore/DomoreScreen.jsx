@@ -45,9 +45,14 @@ export function DomoreScreen({ expression, reducedMotion }) {
   const activeTex = isBlinking && expression !== 'happy' ? blinkTex : openTex
 
   return (
-    <mesh position={[0, 0.73, 0.732]}>
+    <mesh position={[0, 0.73, 0.742]}>
       <planeGeometry args={[1.14, 0.62]} />
-      <meshBasicMaterial map={activeTex} toneMapped={false} />
+      <meshBasicMaterial
+        map={activeTex}
+        toneMapped={false}
+        polygonOffset
+        polygonOffsetFactor={-1}
+      />
     </mesh>
   )
 }

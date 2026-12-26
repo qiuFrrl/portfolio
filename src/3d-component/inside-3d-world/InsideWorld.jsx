@@ -47,13 +47,18 @@ export function InsideWorld({ onExit }) {
       <div id="fp-canvas-wrap" className="h-full w-full">
         <WorldErrorBoundary>
           <Canvas
-            shadows
-            dpr={[1, 1.5]}
+            shadows="percentage"
+            dpr={[1, 2]}
             camera={{
               position: [FP_CONFIG.spawnPosition[0], FP_CONFIG.eyeHeight, FP_CONFIG.spawnPosition[2]],
               fov: 60,
+              near: 0.25,
+              far: 140,
             }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
+            onCreated={({ camera }) => {
+              camera.rotation.order = 'YXZ'
+            }}
           >
             <Suspense fallback={null}>
               <InsideWorldScene

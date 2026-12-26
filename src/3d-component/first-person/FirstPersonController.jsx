@@ -11,6 +11,8 @@ const RIGHT = new THREE.Vector3()
 const MOVE_DIR = new THREE.Vector3()
 const UP = new THREE.Vector3(0, 1, 0)
 const CENTER = new THREE.Vector2(0, 0)
+const LOCK_ENABLED_SELECTOR = '#fp-canvas-wrap'
+const LOCK_DISABLED_SELECTOR = '#fp-lock-disabled'
 
 function findStationMeta(object) {
   let curr = object
@@ -23,7 +25,7 @@ function findStationMeta(object) {
 
 /**
  * First-person camera & flat XZ grounded movement controller.
- * Reuses PointerLockControls on desktop and touch joystick/swipe deltas on mobile.
+ * Keeps PointerLockControls callbacks stable to avoid re-bind flicker.
  */
 export function FirstPersonController({
   isTouch,
@@ -42,17 +44,20 @@ export function FirstPersonController({
   const initRef = useRef(false)
 
   const activeStation = useSceneStore((s) => s.activeStation)
-  const focusedStation = useSceneStore((s) => s.focusedStation)
-  const headBobEnabled = useSceneStore((s) => s.headBobEnabled)
   const setPointerLocked = useSceneStore((s) => s.setPointerLocked)
   const setFocusedStation = useSceneStore((s) => s.setFocusedStation)
   const openStation = useSceneStore((s) => s.openStation)
 
   const canMove = !activeStation
 
+  const handleLock = useCallback(() => setPointerLocked(true), [setPointerLocked])
+  const handleUnlock = useCallback(() => setPointerLocked(false), [setPointerLocked])
   const handleInteract = useCallback(() => {
-    if (!activeStation && focusedStation) openStation(focusedStation)
-  }, [activeStation, focusedStation, openStation])
+    const state = useSceneStore.getState()
+    if (!state.activeStation && state.focusedStation) {
+      openStation(state.focusedStation)
+    }
+  }, [openStation])
 
   const keysRef = useFirstPersonInput({ enabled: canMove, onInteract: handleInteract })
 
@@ -65,8 +70,19 @@ export function FirstPersonController({
       eulerRef.current.setFromQuaternion(camera.quaternion, 'YXZ')
     }
 
-    // Apply right-side touch swipe look on mobile without pointer lock
-    if (isTouch && canMove) {
+    // Clamp vertical pitch cleanly in YXZ order so camera never flips or jitters
+    if (!isTouch) {
+      eulerRef.current.setFromQuaternion(camera.quaternion, 'YXZ')
+      const clampedX = THREE.MathUtils.clamp(
+        eulerRef.current.x,
+        -FP_CONFIG.maxPitch,
+        FP_CONFIG.maxPitch
+      )
+      if (clampedX !== eulerRef.current.x) {
+        eulerRef.current.x = clampedX
+        camera.quaternion.setFromEuler(eulerRef.current)
+      }
+    } else if (canMove) {
       const { dx, dy } = lookDeltaRef.current
       if (dx !== 0 || dy !== 0) {
         eulerRef.current.y -= dx * FP_CONFIG.touchLookSensitivity
@@ -96,7 +112,7 @@ export function FirstPersonController({
 
       MOVE_DIR.set(0, 0, 0).addScaledVector(FORWARD, moveZ).addScaledVector(RIGHT, moveX)
       const len = MOVE_DIR.length()
-      if (len > 1) MOVE_DIR.divideScalar(len) // Prevent faster diagonal speed
+      if (len > 1) MOVE_DIR.divideScalar(len)
       movingFactor = Math.min(1, len)
 
       bodyPosRef.current.addScaledVector(MOVE_DIR, FP_CONFIG.walkSpeed * delta)
@@ -105,7 +121,7 @@ export function FirstPersonController({
       bodyPosRef.current.z = THREE.MathUtils.clamp(bodyPosRef.current.z, -b, b)
     }
 
-    // Subtle head bob synced to movement speed
+    const headBobEnabled = useSceneStore.getState().headBobEnabled
     let bobOffset = 0
     if (headBobEnabled && !reducedMotion && movingFactor > 0.05) {
       bobTimeRef.current += delta * FP_CONFIG.headBobFreq * movingFactor
@@ -120,9 +136,9 @@ export function FirstPersonController({
       bodyPosRef.current.z
     )
 
-    // Center crosshair raycast for nearby interactable stations (throttled)
+    // Center crosshair raycast (throttled, no re-render of this controller)
     rayFrameRef.current += 1
-    if (rayFrameRef.current % 3 === 0) {
+    if (rayFrameRef.current % 4 === 0) {
       const targetRoot = stationsGroupRef?.current || scene
       raycasterRef.current.setFromCamera(CENTER, camera)
       raycasterRef.current.far = FP_CONFIG.interactDistance
@@ -140,9 +156,9 @@ export function FirstPersonController({
       makeDefault={false}
       minPolarAngle={FP_CONFIG.minPolarAngle}
       maxPolarAngle={FP_CONFIG.maxPolarAngle}
-      selector={canMove ? '#fp-canvas-wrap' : '#fp-lock-disabled'}
-      onLock={() => setPointerLocked(true)}
-      onUnlock={() => setPointerLocked(false)}
+      selector={canMove ? LOCK_ENABLED_SELECTOR : LOCK_DISABLED_SELECTOR}
+      onLock={handleLock}
+      onUnlock={handleUnlock}
     />
   )
 }
