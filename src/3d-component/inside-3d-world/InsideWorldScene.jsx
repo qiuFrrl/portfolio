@@ -38,7 +38,7 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
       {/* Interactable stations group (raycasted from center crosshair) */}
       <group ref={stationsGroupRef}>
         <group userData={{ station: domoreStation }}>
-          <DomoreModel position={[0, 0, 0]} scale={1.15} reducedMotion={reducedMotion} />
+          <DomoreModel position={[0, 0, 1.4]} scale={0.32} reducedMotion={reducedMotion} />
         </group>
       </group>
 
@@ -49,11 +49,11 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
       </mesh>
 
       <ContactShadows
-        position={[0, 0.002, 0]}
-        opacity={0.24}
-        scale={10}
-        blur={2.4}
-        far={4}
+        position={[0, 0.002, 1.4]}
+        opacity={0.22}
+        scale={7}
+        blur={2.1}
+        far={2.5}
         color="#0f172a"
       />
 
