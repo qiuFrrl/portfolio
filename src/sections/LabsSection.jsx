@@ -19,6 +19,9 @@ export function LabsSection() {
   const setLabsPhase = useSceneStore((state) => state.setLabsPhase)
   const enterLabs = useSceneStore((state) => state.enterLabs)
   const exitLabs = useSceneStore((state) => state.exitLabs)
+  const activeStation = useSceneStore((state) => state.activeStation)
+  const closeStation = useSceneStore((state) => state.closeStation)
+  const isPointerLocked = useSceneStore((state) => state.isPointerLocked)
   useBodyScrollLock(phase !== 'idle')
 
   useEffect(() => {
@@ -31,11 +34,16 @@ export function LabsSection() {
   useEffect(() => {
     if (phase === 'idle') return undefined
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') exitLabs()
+      if (event.key !== 'Escape') return
+      if (activeStation) {
+        closeStation()
+        return
+      }
+      if (!isPointerLocked && phase === 'entering') exitLabs()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [phase, exitLabs])
+  }, [phase, activeStation, isPointerLocked, closeStation, exitLabs])
 
   return (
     <section

@@ -1,8 +1,9 @@
-import { Component, Suspense, useEffect } from 'react'
+import { Component, Suspense, useEffect, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ArrowLeft } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
-import { LABS_DATA } from '@/data'
+import { FP_CONFIG } from '@/constants'
+import { useMediaQuery } from '@/hooks'
+import { CrosshairHUD, TouchControls } from '@/3d-component/first-person'
 import { InsideWorldScene } from '@/3d-component/inside-3d-world/InsideWorldScene'
 
 class WorldErrorBoundary extends Component {
@@ -28,47 +29,48 @@ class WorldErrorBoundary extends Component {
 }
 
 /**
- * Fullscreen infinite white 3D world overlay displaying grounded prototypes.
+ * Fullscreen infinite white first-person 3D world overlay.
  */
 export function InsideWorld({ onExit }) {
   const reducedMotion = Boolean(useReducedMotion())
+  const isTouch = useMediaQuery('(pointer: coarse)')
+  const joystickRef = useRef({ x: 0, y: 0 })
+  const lookDeltaRef = useRef({ dx: 0, dy: 0 })
 
   useEffect(() => () => {
     document.body.style.cursor = 'default'
+    if (document.pointerLockElement) document.exitPointerLock()
   }, [])
 
   return (
     <div className="fixed inset-0 z-[90] bg-white text-[#0f172a]">
-      <WorldErrorBoundary>
-        <Canvas
-          shadows
-          dpr={[1, 1.5]}
-          camera={{ position: [0.4, 1.45, 4.9], fov: 42 }}
-          gl={{ antialias: true, powerPreference: 'high-performance' }}
-        >
-          <Suspense fallback={null}>
-            <InsideWorldScene reducedMotion={reducedMotion} />
-          </Suspense>
-        </Canvas>
-      </WorldErrorBoundary>
-
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-6 py-5 sm:px-10">
-        <div>
-          <h3 className="font-heading text-lg font-semibold text-[#0f172a] sm:text-xl">
-            {LABS_DATA.roomTitle}
-          </h3>
-          <p className="mt-0.5 text-xs text-[#64748b]">{LABS_DATA.roomHint}</p>
-        </div>
-
-        <button
-          type="button"
-          onClick={onExit}
-          className="pointer-events-auto inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-xs font-medium text-[#0f172a] shadow-sm backdrop-blur-md transition-colors hover:bg-slate-100 sm:px-5 sm:py-2.5 sm:text-sm"
-        >
-          <ArrowLeft size={15} aria-hidden="true" />
-          {LABS_DATA.returnLabel}
-        </button>
+      <div id="fp-canvas-wrap" className="h-full w-full">
+        <WorldErrorBoundary>
+          <Canvas
+            shadows
+            dpr={[1, 1.5]}
+            camera={{
+              position: [FP_CONFIG.spawnPosition[0], FP_CONFIG.eyeHeight, FP_CONFIG.spawnPosition[2]],
+              fov: 60,
+            }}
+            gl={{ antialias: true, powerPreference: 'high-performance' }}
+          >
+            <Suspense fallback={null}>
+              <InsideWorldScene
+                isTouch={isTouch}
+                reducedMotion={reducedMotion}
+                joystickRef={joystickRef}
+                lookDeltaRef={lookDeltaRef}
+              />
+            </Suspense>
+          </Canvas>
+        </WorldErrorBoundary>
       </div>
+
+      <CrosshairHUD isTouch={isTouch} onExit={onExit} />
+      {isTouch && (
+        <TouchControls joystickRef={joystickRef} lookDeltaRef={lookDeltaRef} />
+      )}
     </div>
   )
 }

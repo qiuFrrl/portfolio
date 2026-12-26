@@ -1,0 +1,148 @@
+import { useCallback, useRef } from 'react'
+import { PointerLockControls } from '@react-three/drei'
+import { useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+import { FP_CONFIG } from '@/constants'
+import { useSceneStore } from '@/store'
+import { useFirstPersonInput } from '@/3d-component/first-person/useFirstPersonInput'
+
+const FORWARD = new THREE.Vector3()
+const RIGHT = new THREE.Vector3()
+const MOVE_DIR = new THREE.Vector3()
+const UP = new THREE.Vector3(0, 1, 0)
+const CENTER = new THREE.Vector2(0, 0)
+
+function findStationMeta(object) {
+  let curr = object
+  while (curr) {
+    if (curr.userData?.station) return curr.userData.station
+    curr = curr.parent
+  }
+  return null
+}
+
+/**
+ * First-person camera & flat XZ grounded movement controller.
+ * Reuses PointerLockControls on desktop and touch joystick/swipe deltas on mobile.
+ */
+export function FirstPersonController({
+  isTouch,
+  reducedMotion,
+  joystickRef,
+  lookDeltaRef,
+  stationsGroupRef,
+}) {
+  const { camera, scene } = useThree()
+  const controlsRef = useRef(null)
+  const bodyPosRef = useRef(new THREE.Vector3(...FP_CONFIG.spawnPosition))
+  const bobTimeRef = useRef(0)
+  const raycasterRef = useRef(new THREE.Raycaster())
+  const rayFrameRef = useRef(0)
+  const eulerRef = useRef(new THREE.Euler(0, 0, 0, 'YXZ'))
+  const initRef = useRef(false)
+
+  const activeStation = useSceneStore((s) => s.activeStation)
+  const focusedStation = useSceneStore((s) => s.focusedStation)
+  const headBobEnabled = useSceneStore((s) => s.headBobEnabled)
+  const setPointerLocked = useSceneStore((s) => s.setPointerLocked)
+  const setFocusedStation = useSceneStore((s) => s.setFocusedStation)
+  const openStation = useSceneStore((s) => s.openStation)
+
+  const canMove = !activeStation
+
+  const handleInteract = useCallback(() => {
+    if (!activeStation && focusedStation) openStation(focusedStation)
+  }, [activeStation, focusedStation, openStation])
+
+  const keysRef = useFirstPersonInput({ enabled: canMove, onInteract: handleInteract })
+
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05)
+
+    if (!initRef.current) {
+      initRef.current = true
+      camera.position.set(bodyPosRef.current.x, FP_CONFIG.eyeHeight, bodyPosRef.current.z)
+      eulerRef.current.setFromQuaternion(camera.quaternion, 'YXZ')
+    }
+
+    // Apply right-side touch swipe look on mobile without pointer lock
+    if (isTouch && canMove) {
+      const { dx, dy } = lookDeltaRef.current
+      if (dx !== 0 || dy !== 0) {
+        eulerRef.current.y -= dx * FP_CONFIG.touchLookSensitivity
+        eulerRef.current.x = THREE.MathUtils.clamp(
+          eulerRef.current.x - dy * FP_CONFIG.touchLookSensitivity,
+          -FP_CONFIG.maxPitch,
+          FP_CONFIG.maxPitch
+        )
+        camera.quaternion.setFromEuler(eulerRef.current)
+        lookDeltaRef.current.dx = 0
+        lookDeltaRef.current.dy = 0
+      }
+    }
+
+    // Horizontal movement input (keyboard + touch joystick)
+    const keys = keysRef.current
+    const joy = joystickRef.current
+    const moveZ = (keys.forward ? 1 : 0) - (keys.backward ? 1 : 0) + (canMove ? joy.y : 0)
+    const moveX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0) + (canMove ? joy.x : 0)
+
+    let movingFactor = 0
+    if (canMove && (moveX !== 0 || moveZ !== 0)) {
+      camera.getWorldDirection(FORWARD)
+      FORWARD.y = 0
+      if (FORWARD.lengthSq() > 0.0001) FORWARD.normalize()
+      RIGHT.crossVectors(FORWARD, UP).normalize()
+
+      MOVE_DIR.set(0, 0, 0).addScaledVector(FORWARD, moveZ).addScaledVector(RIGHT, moveX)
+      const len = MOVE_DIR.length()
+      if (len > 1) MOVE_DIR.divideScalar(len) // Prevent faster diagonal speed
+      movingFactor = Math.min(1, len)
+
+      bodyPosRef.current.addScaledVector(MOVE_DIR, FP_CONFIG.walkSpeed * delta)
+      const b = FP_CONFIG.roomHalfBound
+      bodyPosRef.current.x = THREE.MathUtils.clamp(bodyPosRef.current.x, -b, b)
+      bodyPosRef.current.z = THREE.MathUtils.clamp(bodyPosRef.current.z, -b, b)
+    }
+
+    // Subtle head bob synced to movement speed
+    let bobOffset = 0
+    if (headBobEnabled && !reducedMotion && movingFactor > 0.05) {
+      bobTimeRef.current += delta * FP_CONFIG.headBobFreq * movingFactor
+      bobOffset = Math.sin(bobTimeRef.current) * FP_CONFIG.headBobAmp * movingFactor
+    } else {
+      bobTimeRef.current = 0
+    }
+
+    camera.position.set(
+      bodyPosRef.current.x,
+      THREE.MathUtils.lerp(camera.position.y, FP_CONFIG.eyeHeight + bobOffset, 0.25),
+      bodyPosRef.current.z
+    )
+
+    // Center crosshair raycast for nearby interactable stations (throttled)
+    rayFrameRef.current += 1
+    if (rayFrameRef.current % 3 === 0) {
+      const targetRoot = stationsGroupRef?.current || scene
+      raycasterRef.current.setFromCamera(CENTER, camera)
+      raycasterRef.current.far = FP_CONFIG.interactDistance
+      const hits = raycasterRef.current.intersectObjects(targetRoot.children, true)
+      const meta = hits.length > 0 ? findStationMeta(hits[0].object) : null
+      setFocusedStation(meta)
+    }
+  })
+
+  if (isTouch) return null
+
+  return (
+    <PointerLockControls
+      ref={controlsRef}
+      makeDefault={false}
+      minPolarAngle={FP_CONFIG.minPolarAngle}
+      maxPolarAngle={FP_CONFIG.maxPolarAngle}
+      selector={canMove ? '#fp-canvas-wrap' : '#fp-lock-disabled'}
+      onLock={() => setPointerLocked(true)}
+      onUnlock={() => setPointerLocked(false)}
+    />
+  )
+}

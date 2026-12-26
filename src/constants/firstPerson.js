@@ -1,0 +1,19 @@
+// EDIT: Pengaturan kamera, gerak, head bob, dan interaksi mode First Person
+export const FP_CONFIG = {
+  eyeHeight: 1.62,
+  walkSpeed: 4.2,
+  spawnPosition: [0, 0, 5.2],
+  // Batas sudut pandang atas-bawah (radian) agar kamera tidak terbalik
+  minPolarAngle: 0.22,
+  maxPolarAngle: Math.PI - 0.22,
+  maxPitch: Math.PI / 2 - 0.22,
+  // Head bob halus saat berjalan
+  headBobFreq: 9.2,
+  headBobAmp: 0.042,
+  // Sensitivitas geser layar kanan di HP (radian per piksel)
+  touchLookSensitivity: 0.0048,
+  // Jarak maksimal interaksi (E) ke stasiun
+  interactDistance: 4.8,
+  // Batas area jalan di ruangan putih tak terbatas
+  roomHalfBound: 18,
+}

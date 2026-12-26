@@ -25,3 +25,4 @@ export {
   PORTAL_CAMERA,
 } from '@/constants/labsPortal'
 export { PORTAL_POST_FX } from '@/constants/postprocessing'
+export { FP_CONFIG } from '@/constants/firstPerson'

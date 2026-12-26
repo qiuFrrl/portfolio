@@ -15,6 +15,12 @@ export const useSceneStore = create((set, get) => ({
   droneModalPhase: 'closed', // 'closed' | 'open' | 'leaving'
   labsPhase: 'idle', // 'idle' | 'entering' | 'inside'
 
+  // First-person lab state
+  isPointerLocked: false,
+  headBobEnabled: true,
+  focusedStation: null,
+  activeStation: null,
+
   openDroneModal: () => {
     window.clearTimeout(droneExitTimer)
     set({ droneModalPhase: 'open' })
@@ -41,5 +47,25 @@ export const useSceneStore = create((set, get) => ({
   enterLabs: () => {
     if (get().labsPhase === 'idle') set({ labsPhase: 'entering' })
   },
-  exitLabs: () => set({ labsPhase: 'idle' }),
+  exitLabs: () =>
+    set({
+      labsPhase: 'idle',
+      isPointerLocked: false,
+      focusedStation: null,
+      activeStation: null,
+    }),
+
+  setPointerLocked: (isPointerLocked) => set({ isPointerLocked }),
+  toggleHeadBob: () => set((s) => ({ headBobEnabled: !s.headBobEnabled })),
+  setFocusedStation: (focusedStation) => {
+    if (get().focusedStation?.id !== focusedStation?.id) {
+      set({ focusedStation })
+    }
+  },
+  openStation: (station) => {
+    if (!station) return
+    if (document.pointerLockElement) document.exitPointerLock()
+    set({ activeStation: station, isPointerLocked: false })
+  },
+  closeStation: () => set({ activeStation: null }),
 }))

@@ -1,14 +1,20 @@
-import { ContactShadows, OrbitControls } from '@react-three/drei'
+import { useRef } from 'react'
+import { ContactShadows } from '@react-three/drei'
+import { LAB_STATIONS } from '@/data'
 import { DomoreModel } from '@/3d-component/domore'
+import { FirstPersonController } from '@/3d-component/first-person'
 
 /**
- * Infinite pure-white studio scene with real cast shadows and soft contact AO.
+ * Infinite pure-white first-person studio scene with real cast shadows and grounded Domore.
  */
-export function InsideWorldScene({ reducedMotion }) {
+export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDeltaRef }) {
+  const stationsGroupRef = useRef(null)
+  const domoreStation = LAB_STATIONS[0]
+
   return (
     <>
       <color attach="background" args={['#ffffff']} />
-      <fog attach="fog" args={['#ffffff', 12, 34]} />
+      <fog attach="fog" args={['#ffffff', 14, 38]} />
 
       <ambientLight intensity={0.85} />
       <directionalLight
@@ -22,15 +28,19 @@ export function InsideWorldScene({ reducedMotion }) {
         shadow-radius={4}
         shadow-camera-near={1}
         shadow-camera-far={28}
-        shadow-camera-left={-8}
-        shadow-camera-right={8}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
+        shadow-camera-left={-10}
+        shadow-camera-right={10}
+        shadow-camera-top={10}
+        shadow-camera-bottom={-10}
       />
       <directionalLight position={[-5, 3, -4]} intensity={0.65} color="#e2e8f0" />
 
-      {/* Grounded Domore standing firmly at y = 0 */}
-      <DomoreModel position={[0, 0, 0]} scale={1.15} reducedMotion={reducedMotion} />
+      {/* Interactable stations group (raycasted from center crosshair) */}
+      <group ref={stationsGroupRef}>
+        <group userData={{ station: domoreStation }}>
+          <DomoreModel position={[0, 0, 0]} scale={1.15} reducedMotion={reducedMotion} />
+        </group>
+      </group>
 
       {/* Seamless infinite shadow-receiving floor (stays pure white) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
@@ -38,7 +48,6 @@ export function InsideWorldScene({ reducedMotion }) {
         <shadowMaterial transparent opacity={0.18} color="#0f172a" />
       </mesh>
 
-      {/* Soft ambient occlusion right where objects meet the floor */}
       <ContactShadows
         position={[0, 0.002, 0]}
         opacity={0.24}
@@ -48,14 +57,12 @@ export function InsideWorldScene({ reducedMotion }) {
         color="#0f172a"
       />
 
-      <OrbitControls
-        target={[0, 0.85, 0]}
-        enablePan={false}
-        enableDamping
-        dampingFactor={0.06}
-        minDistance={3.2}
-        maxDistance={9.5}
-        maxPolarAngle={Math.PI / 2 - 0.04}
+      <FirstPersonController
+        isTouch={isTouch}
+        reducedMotion={reducedMotion}
+        joystickRef={joystickRef}
+        lookDeltaRef={lookDeltaRef}
+        stationsGroupRef={stationsGroupRef}
       />
     </>
   )
