@@ -41,6 +41,7 @@ export function InsideWorld({ onExit }) {
     <div className="fixed inset-0 z-[90] bg-white text-[#0f172a]">
       <WorldErrorBoundary>
         <Canvas
+          shadows
           dpr={[1, 1.5]}
           camera={{ position: [0.4, 1.45, 4.9], fov: 42 }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
