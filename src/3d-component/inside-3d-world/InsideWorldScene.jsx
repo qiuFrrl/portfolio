@@ -42,10 +42,10 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
         </group>
       </group>
 
-      {/* Seamless infinite shadow-receiving floor (stays pure white) */}
+      {/* Matte light-slate floor so horizon & depth read clearly against white sky */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <planeGeometry args={[100, 100]} />
-        <shadowMaterial transparent opacity={0.18} color="#0f172a" />
+        <planeGeometry args={[120, 120]} />
+        <meshStandardMaterial color="#e5e9f0" roughness={0.95} metalness={0} />
       </mesh>
 
       <ContactShadows
