@@ -4,6 +4,7 @@ import { LAB_STATIONS } from '@/data'
 import { DomoreModel } from '@/3d-component/domore'
 import { FirstPersonController } from '@/3d-component/first-person'
 import { CeramicFloor } from '@/3d-component/inside-3d-world/CeramicFloor'
+import { WoodenTable } from '@/3d-component/inside-3d-world/WoodenTable'
 
 /**
  * Pure-white minimalist first-person studio scene with ceramic tile floor
@@ -13,7 +14,10 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
   const stationsGroupRef = useRef(null)
   const domorePosRef = useRef({ x: 0, z: 1.4 })
   const colliders = useMemo(
-    () => [{ posRef: domorePosRef, radius: FP_CONFIG.domoreRadius }],
+    () => [
+      { posRef: domorePosRef, radius: FP_CONFIG.domoreRadius },
+      { type: 'box', x: 0, z: -1.8, halfX: 1.4, halfZ: 0.6 },
+    ],
     []
   )
   const domoreStation = LAB_STATIONS[0]
@@ -54,6 +58,7 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
         </group>
       </group>
 
+      <WoodenTable position={[0, 0, -1.8]} />
       <CeramicFloor />
 
       <FirstPersonController

@@ -122,9 +122,28 @@ export function FirstPersonController({
       bodyPosRef.current.addScaledVector(MOVE_DIR, FP_CONFIG.walkSpeed * delta)
     }
 
-    // Resolve horizontal circle collision so player cannot walk through Domore or props
+    // Resolve horizontal collisions (circle or AABB box) so player cannot walk through props
     for (let i = 0; i < colliders.length; i += 1) {
       const col = colliders[i]
+      if (col.type === 'box') {
+        const cx = THREE.MathUtils.clamp(bodyPosRef.current.x, col.x - col.halfX, col.x + col.halfX)
+        const cz = THREE.MathUtils.clamp(bodyPosRef.current.z, col.z - col.halfZ, col.z + col.halfZ)
+        const dx = bodyPosRef.current.x - cx
+        const dz = bodyPosRef.current.z - cz
+        const distSq = dx * dx + dz * dz
+        const r = FP_CONFIG.playerRadius
+        if (distSq < r * r) {
+          const dist = Math.sqrt(distSq)
+          if (dist > 0.0001) {
+            bodyPosRef.current.x = cx + (dx / dist) * r
+            bodyPosRef.current.z = cz + (dz / dist) * r
+          } else {
+            bodyPosRef.current.z = col.z + col.halfZ + r
+          }
+        }
+        continue
+      }
+
       const target = col?.posRef?.current
       if (!target) continue
       const dx = bodyPosRef.current.x - target.x
