@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
+import { FP_CONFIG } from '@/constants'
 import { LAB_STATIONS } from '@/data'
 import { DomoreModel } from '@/3d-component/domore'
 import { FirstPersonController } from '@/3d-component/first-person'
@@ -10,6 +11,11 @@ import { CeramicFloor } from '@/3d-component/inside-3d-world/CeramicFloor'
  */
 export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDeltaRef }) {
   const stationsGroupRef = useRef(null)
+  const domorePosRef = useRef({ x: 0, z: 1.4 })
+  const colliders = useMemo(
+    () => [{ posRef: domorePosRef, radius: FP_CONFIG.domoreRadius }],
+    []
+  )
   const domoreStation = LAB_STATIONS[0]
 
   return (
@@ -39,7 +45,12 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
       {/* Interactable stations group (raycasted from center crosshair) */}
       <group ref={stationsGroupRef}>
         <group userData={{ station: domoreStation }}>
-          <DomoreModel position={[0, 0, 1.4]} scale={0.32} reducedMotion={reducedMotion} />
+          <DomoreModel
+            position={[0, 0, 1.4]}
+            scale={0.32}
+            reducedMotion={reducedMotion}
+            positionRef={domorePosRef}
+          />
         </group>
       </group>
 
@@ -51,6 +62,7 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
         joystickRef={joystickRef}
         lookDeltaRef={lookDeltaRef}
         stationsGroupRef={stationsGroupRef}
+        colliders={colliders}
       />
     </>
   )

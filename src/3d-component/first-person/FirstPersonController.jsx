@@ -33,6 +33,7 @@ export function FirstPersonController({
   joystickRef,
   lookDeltaRef,
   stationsGroupRef,
+  colliders = [],
 }) {
   const { camera, scene } = useThree()
   const controlsRef = useRef(null)
@@ -119,10 +120,32 @@ export function FirstPersonController({
       movingFactor = Math.min(1, len)
 
       bodyPosRef.current.addScaledVector(MOVE_DIR, FP_CONFIG.walkSpeed * delta)
-      const b = FP_CONFIG.roomHalfBound
-      bodyPosRef.current.x = THREE.MathUtils.clamp(bodyPosRef.current.x, -b, b)
-      bodyPosRef.current.z = THREE.MathUtils.clamp(bodyPosRef.current.z, -b, b)
     }
+
+    // Resolve horizontal circle collision so player cannot walk through Domore or props
+    for (let i = 0; i < colliders.length; i += 1) {
+      const col = colliders[i]
+      const target = col?.posRef?.current
+      if (!target) continue
+      const dx = bodyPosRef.current.x - target.x
+      const dz = bodyPosRef.current.z - target.z
+      const distSq = dx * dx + dz * dz
+      const minDist = FP_CONFIG.playerRadius + col.radius
+      if (distSq < minDist * minDist) {
+        const dist = Math.sqrt(distSq)
+        if (dist > 0.0001) {
+          const push = minDist / dist
+          bodyPosRef.current.x = target.x + dx * push
+          bodyPosRef.current.z = target.z + dz * push
+        } else {
+          bodyPosRef.current.z = target.z + minDist
+        }
+      }
+    }
+
+    const b = FP_CONFIG.roomHalfBound
+    bodyPosRef.current.x = THREE.MathUtils.clamp(bodyPosRef.current.x, -b, b)
+    bodyPosRef.current.z = THREE.MathUtils.clamp(bodyPosRef.current.z, -b, b)
 
     const headBobEnabled = useSceneStore.getState().headBobEnabled
     let bobOffset = 0

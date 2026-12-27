@@ -20,6 +20,7 @@ export function DomoreModel({
   scale = 0.32,
   reducedMotion = false,
   enableHop = true,
+  positionRef,
 }) {
   const rootRef = useRef(null)
   const squashRef = useRef(null)
@@ -44,7 +45,15 @@ export function DomoreModel({
   useFrame((_, rawDelta) => {
     const root = rootRef.current
     const squash = squashRef.current
-    if (!root || !squash || reducedMotion || !enableHop) return
+    if (!root) return
+
+    // Sync live world XZ position for player collision checks
+    if (positionRef?.current) {
+      positionRef.current.x = root.position.x
+      positionRef.current.z = root.position.z
+    }
+
+    if (!squash || reducedMotion || !enableHop) return
 
     const dt = Math.min(rawDelta, 0.05)
     const h = hopRef.current

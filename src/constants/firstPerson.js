@@ -14,6 +14,9 @@ export const FP_CONFIG = {
   touchLookSensitivity: 0.0048,
   // Jarak maksimal interaksi (E) ke stasiun
   interactDistance: 4.8,
+  // Radius tabrakan (bidang datar XZ) supaya karakter tidak tembus Domore
+  playerRadius: 0.42,
+  domoreRadius: 0.34,
   // Batas area jalan di ruangan putih tak terbatas
   roomHalfBound: 18,
 }
