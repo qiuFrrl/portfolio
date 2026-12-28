@@ -38,6 +38,8 @@ export function FirstPersonController({
   const { camera, scene } = useThree()
   const controlsRef = useRef(null)
   const bodyPosRef = useRef(new THREE.Vector3(...FP_CONFIG.spawnPosition))
+  const velYRef = useRef(0)
+  const jumpHeightRef = useRef(0)
   const bobTimeRef = useRef(0)
   const raycasterRef = useRef(new THREE.Raycaster())
   const rayFrameRef = useRef(0)
@@ -166,18 +168,32 @@ export function FirstPersonController({
     bodyPosRef.current.x = THREE.MathUtils.clamp(bodyPosRef.current.x, -b, b)
     bodyPosRef.current.z = THREE.MathUtils.clamp(bodyPosRef.current.z, -b, b)
 
+    // Jump & gravity on vertical axis (Space)
+    if (canMove && keys.jump && jumpHeightRef.current === 0) {
+      velYRef.current = FP_CONFIG.jumpVelocity
+    }
+    if (jumpHeightRef.current > 0 || velYRef.current > 0) {
+      velYRef.current -= FP_CONFIG.gravity * delta
+      jumpHeightRef.current += velYRef.current * delta
+      if (jumpHeightRef.current <= 0) {
+        jumpHeightRef.current = 0
+        velYRef.current = 0
+      }
+    }
+
     const headBobEnabled = useSceneStore.getState().headBobEnabled
     let bobOffset = 0
-    if (headBobEnabled && !reducedMotion && movingFactor > 0.05) {
+    if (headBobEnabled && !reducedMotion && movingFactor > 0.05 && jumpHeightRef.current === 0) {
       bobTimeRef.current += delta * FP_CONFIG.headBobFreq * movingFactor
       bobOffset = Math.sin(bobTimeRef.current) * FP_CONFIG.headBobAmp * movingFactor
     } else {
       bobTimeRef.current = 0
     }
 
+    const targetY = FP_CONFIG.eyeHeight + jumpHeightRef.current + bobOffset
     camera.position.set(
       bodyPosRef.current.x,
-      THREE.MathUtils.lerp(camera.position.y, FP_CONFIG.eyeHeight + bobOffset, 0.25),
+      jumpHeightRef.current > 0 ? targetY : THREE.MathUtils.lerp(camera.position.y, targetY, 0.25),
       bodyPosRef.current.z
     )
 

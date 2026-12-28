@@ -7,6 +7,9 @@ export const FP_CONFIG = {
   minPolarAngle: 0.08,
   maxPolarAngle: Math.PI - 0.08,
   maxPitch: Math.PI / 2 - 0.08,
+  // Fisika lompat (Space)
+  jumpVelocity: 5.4,
+  gravity: 15,
   // Head bob halus saat berjalan
   headBobFreq: 9.2,
   headBobAmp: 0.042,

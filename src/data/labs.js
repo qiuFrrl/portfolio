@@ -6,7 +6,7 @@ export const LABS_DATA = {
   enterLabel: 'Enter Lab',
   returnLabel: 'Return to Portfolio',
   roomTitle: 'Explore Labs',
-  desktopHint: 'Click screen to look · WASD to move · E to interact · Esc to release',
+  desktopHint: 'Click screen to look · WASD to move · Space to jump · E to interact · Esc to release',
   lockHint: 'Click anywhere to look around',
   interactPrompt: 'Press E to interact',
   mobileInteractLabel: 'Interact',

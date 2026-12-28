@@ -9,13 +9,20 @@ const KEY_MAP = {
   ArrowRight: 'right',
   KeyD: 'right',
   ArrowLeft: 'left',
+  Space: 'jump',
 }
 
 /**
- * Tracks WASD/Arrow movement keys in a ref and fires onInteract when E is pressed.
+ * Tracks WASD/Arrow/Space input in a ref and fires onInteract when E is pressed.
  */
 export function useFirstPersonInput({ enabled, onInteract }) {
-  const keysRef = useRef({ forward: false, backward: false, left: false, right: false })
+  const keysRef = useRef({
+    forward: false,
+    backward: false,
+    left: false,
+    right: false,
+    jump: false,
+  })
 
   useEffect(() => {
     const clearAll = () => {
@@ -23,6 +30,7 @@ export function useFirstPersonInput({ enabled, onInteract }) {
       keysRef.current.backward = false
       keysRef.current.left = false
       keysRef.current.right = false
+      keysRef.current.jump = false
     }
 
     if (!enabled) {
@@ -33,6 +41,7 @@ export function useFirstPersonInput({ enabled, onInteract }) {
     const onKeyDown = (event) => {
       const dir = KEY_MAP[event.code]
       if (dir) {
+        if (event.code === 'Space') event.preventDefault()
         keysRef.current[dir] = true
         return
       }
