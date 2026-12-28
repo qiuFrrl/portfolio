@@ -10,10 +10,6 @@ export const PROJECTS_SECTION_DATA = {
     'Selected systems across web platforms and robotics. Select any project to inspect specifications.',
 }
 
-/**
- * Tambah proyek baru cukup dengan menambahkan 1 objek ke array PROJECTS di bawah.
- * Isi field `image` dengan link gambar nanti (kosongkan '' jika belum ada).
- */
 export const PROJECTS = [
   {
     id: 'gesture-control-drone',

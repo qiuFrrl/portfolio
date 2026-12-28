@@ -16,7 +16,6 @@ export const LABS_DATA = {
   rotateMessage: 'Use landscape mode for the best first-person lab experience.',
 }
 
-// EDIT: Daftar stasiun interaktif di dalam ruangan (nanti tinggal tambah/ubah untuk stasiun proyek)
 export const LAB_STATIONS = [
   {
     id: 'domore',

@@ -1,4 +1,3 @@
-// EDIT: Pengaturan kamera, gerak, head bob, dan interaksi mode First Person
 export const FP_CONFIG = {
   eyeHeight: 1.62,
   walkSpeed: 4.2,

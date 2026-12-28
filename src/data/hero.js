@@ -12,7 +12,6 @@ export const HERO_DATA = {
     href: '#profile',
   },
   scrollLabel: 'Scroll to explore',
-  // TARUH LINK GAMBAR HERO DI SINI (contoh: '/images/hero.jpg' atau 'https://...')
   imageUrl: '',
   imageAlt: 'Hero showcase visual',
 }

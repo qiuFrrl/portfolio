@@ -1,4 +1,3 @@
-// EDIT: Palet elegan pintu krem gading + trim champagne di ruang semesta gelap
 export const PORTAL_COLORS = {
   background: '#03050c',
   fog: '#040712',
@@ -16,7 +15,6 @@ export const PORTAL_COLORS = {
   starColor: '#eef2ff',
 }
 
-// EDIT: Kecepatan animasi daun pintu terbuka & transisi kamera saat masuk
 export const PORTAL_MOTION = {
   doorOpenAngle: 1.45,
   doorLerpSpeed: 3.4,
@@ -26,7 +24,6 @@ export const PORTAL_MOTION = {
   enterDelayMs: 1200,
 }
 
-// EDIT: Posisi kamera menghadap pintu & target masuk menembus cahaya putih
 export const PORTAL_CAMERA = {
   basePosition: [0, 1.95, 8.2],
   enterPosition: [0, 2.0, 0.25],
