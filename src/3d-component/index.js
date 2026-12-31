@@ -16,4 +16,4 @@ export {
   CrosshairHUD,
   useFirstPersonInput,
 } from '@/3d-component/first-person'
-export { PidRig, TripodStand, HalfFanCover } from '@/3d-component/pid-rig'
+export { PidRig, TripodStand, BallJoint } from '@/3d-component/pid-rig'
