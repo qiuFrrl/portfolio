@@ -3,6 +3,7 @@ import { FP_CONFIG } from '@/constants'
 import { LAB_STATIONS } from '@/data'
 import { DomoreModel } from '@/3d-component/domore'
 import { FirstPersonController } from '@/3d-component/first-person'
+import { PidRig } from '@/3d-component/pid-rig'
 import { CeramicFloor } from '@/3d-component/inside-3d-world/CeramicFloor'
 import { WoodenTable } from '@/3d-component/inside-3d-world/WoodenTable'
 
@@ -13,9 +14,11 @@ import { WoodenTable } from '@/3d-component/inside-3d-world/WoodenTable'
 export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDeltaRef }) {
   const stationsGroupRef = useRef(null)
   const domorePosRef = useRef({ x: 0, z: 1.4 })
+  const pidRigPosRef = useRef({ x: 5.2, z: -3.2 })
   const colliders = useMemo(
     () => [
       { posRef: domorePosRef, radius: FP_CONFIG.domoreRadius },
+      { posRef: pidRigPosRef, radius: 0.65 },
       { type: 'box', x: 0, z: -1.8, halfX: 1.4, halfZ: 0.6 },
     ],
     []
@@ -59,6 +62,7 @@ export function InsideWorldScene({ isTouch, reducedMotion, joystickRef, lookDelt
       </group>
 
       <WoodenTable position={[0, 0, -1.8]} />
+      <PidRig position={[5.2, 0, -3.2]} rotation={[0, -0.55, 0]} />
       <CeramicFloor />
 
       <FirstPersonController
